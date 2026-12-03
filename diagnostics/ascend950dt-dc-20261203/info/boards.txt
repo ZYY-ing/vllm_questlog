@@ -1,0 +1,8 @@
+NPU0 Product Name : IT23HMDB_D22 Chip Name : Ascend950DT Chip Version : V120 Software Version : 25.6.rc3.1 Firmware Version : 7.0.9.1.b100
+NPU1 Product Name : IT23HMDB_D22 Chip Name : Ascend950DT Chip Version : V120 Software Version : 25.6.rc3.1 Firmware Version : 7.0.9.1.b100
+NPU2 Product Name : IT23HMDB_D22 Chip Name : Ascend950DT Chip Version : V120 Software Version : 25.6.rc3.1 Firmware Version : 7.0.9.1.b100
+NPU3 Product Name : IT23HMDB_D22 Chip Name : Ascend950DT Chip Version : V120 Software Version : 25.6.rc3.1 Firmware Version : 7.0.9.1.b100
+NPU4 Product Name : IT23HMDB_D22 Chip Name : Ascend950DT Chip Version : V120 Software Version : 25.6.rc3.1 Firmware Version : 7.0.9.1.b100
+NPU5 Product Name : IT23HMDB_D22 Chip Name : Ascend950DT Chip Version : V120 Software Version : 25.6.rc3.1 Firmware Version : 7.0.9.1.b100
+NPU6 Product Name : IT23HMDB_D22 Chip Name : Ascend950DT Chip Version : V120 Software Version : 25.6.rc3.1 Firmware Version : 7.0.9.1.b100
+NPU7 Product Name : IT23HMDB_D22 Chip Name : Ascend950DT Chip Version : V120 Software Version : 25.6.rc3.1 Firmware Version : 7.0.9.1.b100

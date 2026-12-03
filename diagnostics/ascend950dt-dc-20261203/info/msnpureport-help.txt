@@ -1,0 +1,22 @@
+Recommend use new command, use 'msnpureport help' to get more information.
+Usage:	msnpureport
+  or:	msnpureport[OPTIONS]
+Example:
+	msnpureport                     Export all log and file.
+	msnpureport -a                  Export all log and file, device event information in the bbox
+	msnpureport -f                  Export all log and file, device event information in the bbox, historical maintenance and measurement information in the bbox
+	msnpureport -t 1                Export device log, include slog, message and system_info
+	msnpureport -g info             The device (which device id is 0) global log level options to info
+	msnpureport -m FMK:debug -d 1   The device (which device id is 1) FMK module log level options to debug
+	msnpureport -r                  Get log level
+Options:
+    --docker             Docker flag, msnpureport in docker must be explicitly used with this flag
+    -g, --global         Set device global log level: error, info, warning, debug, null
+    -m, --module         Set device module log level: error, info, warning, debug, null
+    -e, --event          Set device event log level: enable, disable
+    -t, --type           Export type: 0(all log and file, default is 0), 1(slog, message and system_info), 2(bbox, current register), 3(stackcore), 4(vmcore), 5(module log)
+    -d, --device         Device ID, default is 0, can be used only with -g or -m or -e or -r
+    -r, --request        Get device log level
+    -a, --all            Export all log and file, device event information in the bbox
+    -f, --force          Export all log and file, device event information in the bbox, historical maintenance and measurement information in the bbox
+    -h, --help           Help information

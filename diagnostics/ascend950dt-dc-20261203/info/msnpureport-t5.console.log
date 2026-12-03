@@ -1,0 +1,34 @@
+2026-12-03 19:05:00.594 Start exporting logs and files to path: /home/z00949185/hy4-flash/logs/dc-profile-support-hS2YVj/module/2026-12-03-19-05-00
+2026-12-03 19:05:00.612 [MSNPUREPORT][INFO] Export logs to dir succeed: system_info/dev-os-0
+2026-12-03 19:05:00.615 [MSNPUREPORT][INFO] Export logs to dir succeed: system_info/dev-os-1
+2026-12-03 19:05:00.621 [MSNPUREPORT][INFO] Export logs to dir succeed: system_info/dev-os-3
+2026-12-03 19:05:00.622 [MSNPUREPORT][INFO] Export logs to dir succeed: system_info/dev-os-2
+2026-12-03 19:05:00.624 [MSNPUREPORT][INFO] Export logs to dir succeed: system_info/dev-os-6
+2026-12-03 19:05:00.625 [MSNPUREPORT][INFO] Export logs to dir succeed: system_info/dev-os-4
+2026-12-03 19:05:00.629 [MSNPUREPORT][INFO] Export logs to dir succeed: system_info/dev-os-7
+2026-12-03 19:05:00.632 [MSNPUREPORT][INFO] Export logs to dir succeed: system_info/dev-os-5
+2026-12-03 19:05:02.219 [MSNPUREPORT][INFO] Export logs to dir succeed: system_info/dev-os-1
+2026-12-03 19:05:02.262 [MSNPUREPORT][INFO] Export logs to dir succeed: system_info/dev-os-3
+2026-12-03 19:05:02.288 [MSNPUREPORT][INFO] Export logs to dir succeed: system_info/dev-os-0
+2026-12-03 19:05:02.294 [MSNPUREPORT][INFO] Export logs to dir succeed: system_info/dev-os-6
+2026-12-03 19:05:02.314 [MSNPUREPORT][INFO] Export logs to dir succeed: system_info/dev-os-7
+2026-12-03 19:05:02.325 [MSNPUREPORT][INFO] Export logs to dir succeed: system_info/dev-os-2
+2026-12-03 19:05:02.372 [MSNPUREPORT][INFO] Export logs to dir succeed: system_info/dev-os-4
+2026-12-03 19:05:03.865 [MSNPUREPORT][INFO] Export logs to dir succeed: system_info/dev-os-1
+2026-12-03 19:05:03.901 [MSNPUREPORT][INFO] Export logs to dir succeed: system_info/dev-os-0
+2026-12-03 19:05:03.906 [MSNPUREPORT][INFO] Export logs to dir succeed: system_info/dev-os-3
+2026-12-03 19:05:03.934 [MSNPUREPORT][INFO] Export logs to dir succeed: system_info/dev-os-6
+2026-12-03 19:05:03.949 [MSNPUREPORT][INFO] Export logs to dir succeed: system_info/dev-os-7
+2026-12-03 19:05:03.986 [MSNPUREPORT][INFO] Export logs to dir succeed: system_info/dev-os-2
+2026-12-03 19:05:03.992 [MSNPUREPORT][INFO] Export logs to dir succeed: system_info/dev-os-4
+2026-12-03 19:05:04.714 [MSNPUREPORT][INFO] Export logs to dir succeed: system_info/dev-os-1
+2026-12-03 19:05:04.762 [MSNPUREPORT][INFO] Export logs to dir succeed: system_info/dev-os-0
+2026-12-03 19:05:04.772 [MSNPUREPORT][INFO] Export logs to dir succeed: system_info/dev-os-3
+2026-12-03 19:05:04.782 [MSNPUREPORT][INFO] Export logs to dir succeed: system_info/dev-os-6
+2026-12-03 19:05:04.840 [MSNPUREPORT][INFO] Export logs to dir succeed: system_info/dev-os-4
+2026-12-03 19:05:04.847 [MSNPUREPORT][INFO] Export logs to dir succeed: system_info/dev-os-2
+2026-12-03 19:05:04.872 [MSNPUREPORT][INFO] Export logs to dir succeed: system_info/dev-os-7
+2026-12-03 19:05:05.399 [MSNPUREPORT][INFO] Export logs to dir succeed: system_info/dev-os-5
+2026-12-03 19:05:06.529 [MSNPUREPORT][INFO] Export logs to dir succeed: system_info/dev-os-5
+2026-12-03 19:05:06.970 [MSNPUREPORT][INFO] Export logs to dir succeed: system_info/dev-os-5
+2026-12-03 19:05:06.970 Export finished.

@@ -1,0 +1,3 @@
+4:[ERROR] DRV(757716,acl_profile_probe):2026-12-03-00:40:49.932.975 [prof_interface.c:128][ascend][curpid:757716,758744][drv][prof][prof_drv_get_channels]Failed to get channels. (dev_id=0, ret=62)
+7:[ERROR] PROFILING(757716,acl_profile_probe):2026-12-03-00:40:49.932.981 [job_device_soc.cpp:156] (tid:758744) [JobDeviceSoc::StartProf]Failed to GetAllChannels, devIndexId: 0
+1:[ERROR] DRV(21954,aicpu_scheduler):2026-12-03-00:40:51.428.968 [prof_ioctl_cmd.c:49][ascend][curpid:21954,21969][drv][prof][prof_open]Failed to open the prof device file. (error=2)

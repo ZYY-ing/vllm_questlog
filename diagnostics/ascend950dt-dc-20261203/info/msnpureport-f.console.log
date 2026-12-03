@@ -1,0 +1,223 @@
+2026-12-03 19:04:57.720 Start exporting logs and files to path: /home/z00949185/hy4-flash/logs/dc-profile-support-hS2YVj/force/2026-12-03-19-04-57
+2026-12-03 19:04:57.738 [BBOX][INFO] dir changed to: /home/z00949185/hy4-flash/logs/dc-profile-support-hS2YVj/force/2026-12-03-19-04-57
+2026-12-03 19:04:57.739 [BBOX][INFO] create sub-dir: hisi_logs
+2026-12-03 19:04:57.739 [BBOX][INFO] create bbox dump thread.
+2026-12-03 19:04:57.739 [BBOX][INFO] start bbox dump thread.
+2026-12-03 19:04:57.739 [BBOX][INFO] [device-0] bbox runtime data, dump start.
+2026-12-03 19:04:58.161 [MSNPUREPORT][INFO] Export logs to dir succeed: slog/dev-os-5
+2026-12-03 19:04:58.290 [BBOX][INFO] [device-0] bbox runtime data, dump end.
+2026-12-03 19:04:58.291 [BBOX][INFO] [device-0] bbox exception event(DUMP FORCE), dump start.
+2026-12-03 19:04:58.291 [BBOX][INFO] bootup stage(99)
+2026-12-03 19:04:58.291 [BBOX][INFO] [device-0] will stop dump on [debug_device_fw_log].
+2026-12-03 19:04:58.295 [BBOX][INFO] [device-0] dump type[hbm_sram] succeed.
+2026-12-03 19:04:58.297 [BBOX][INFO] [device-0] dump type[sram_snapshot] succeed.
+2026-12-03 19:04:58.300 [BBOX][INFO] [device-0] dump type[chip_dfx_min] succeed.
+2026-12-03 19:04:58.301 [BBOX][INFO] [device-0] dump type[chip_dfx_clink] succeed.
+2026-12-03 19:04:58.308 [BBOX][INFO] [device-0] dump type[hdr_snapshot] succeed.
+2026-12-03 19:04:58.384 [BBOX][INFO] [device-0] dump type[kernel_log] succeed.
+2026-12-03 19:04:58.390 [MSNPUREPORT][INFO] Export logs to dir succeed: slog/dev-os-5
+2026-12-03 19:04:58.395 [BBOX][INFO] [device-0] dump type[chip_dfx_full] succeed.
+2026-12-03 19:04:58.395 [BBOX][INFO] [device-0] dump type[ts_log] succeed.
+2026-12-03 19:04:58.396 [BBOX][INFO] [device-0] dump type[imp_log] succeed.
+2026-12-03 19:04:58.396 [BBOX][INFO] [device-0] dump type[imu_log] succeed.
+2026-12-03 19:04:58.396 [BBOX][INFO] [device-0] dump type[hsm_log] succeed.
+2026-12-03 19:04:58.398 [BBOX][INFO] [device-0] dump type[debug_device_os_log] succeed.
+2026-12-03 19:04:58.399 [BBOX][INFO] [device-0] dump type[sec_device_os_log] succeed.
+2026-12-03 19:04:58.400 [BBOX][INFO] [device-0] dump type[run_device_os_log] succeed.
+2026-12-03 19:04:58.400 [BBOX][INFO] [device-0] dump type[run_event_log] succeed.
+2026-12-03 19:04:58.403 [MSNPUREPORT][INFO] Export logs to dir succeed: stackcore/dev-os-5
+2026-12-03 19:04:58.407 [BBOX][INFO] [device-0] dump type[debug_device_fw_log] succeed.
+2026-12-03 19:04:58.407 [BBOX][INFO] [device-0] bbox exception event(DUMP FORCE), dump end.
+2026-12-03 19:04:58.407 [BBOX][INFO] [device-1] bbox runtime data, dump start.
+2026-12-03 19:04:58.413 [BBOX][INFO] [device-1] bbox runtime data, dump end.
+2026-12-03 19:04:58.414 [BBOX][INFO] [device-1] bbox exception event(DUMP FORCE), dump start.
+2026-12-03 19:04:58.414 [BBOX][INFO] bootup stage(99)
+2026-12-03 19:04:58.414 [BBOX][INFO] [device-1] will stop dump on [debug_device_fw_log].
+2026-12-03 19:04:58.417 [BBOX][INFO] [device-1] dump type[hbm_sram] succeed.
+2026-12-03 19:04:58.418 [BBOX][INFO] [device-1] dump type[sram_snapshot] succeed.
+2026-12-03 19:04:58.421 [BBOX][INFO] [device-1] dump type[chip_dfx_min] succeed.
+2026-12-03 19:04:58.422 [BBOX][INFO] [device-1] dump type[chip_dfx_clink] succeed.
+2026-12-03 19:04:58.429 [BBOX][INFO] [device-1] dump type[hdr_snapshot] succeed.
+2026-12-03 19:04:58.505 [BBOX][INFO] [device-1] dump type[kernel_log] succeed.
+2026-12-03 19:04:58.512 [BBOX][INFO] [device-1] dump type[chip_dfx_full] succeed.
+2026-12-03 19:04:58.512 [BBOX][INFO] [device-1] dump type[ts_log] succeed.
+2026-12-03 19:04:58.513 [BBOX][INFO] [device-1] dump type[imp_log] succeed.
+2026-12-03 19:04:58.513 [BBOX][INFO] [device-1] dump type[imu_log] succeed.
+2026-12-03 19:04:58.514 [BBOX][INFO] [device-1] dump type[hsm_log] succeed.
+2026-12-03 19:04:58.515 [BBOX][INFO] [device-1] dump type[debug_device_os_log] succeed.
+2026-12-03 19:04:58.516 [BBOX][INFO] [device-1] dump type[sec_device_os_log] succeed.
+2026-12-03 19:04:58.517 [BBOX][INFO] [device-1] dump type[run_device_os_log] succeed.
+2026-12-03 19:04:58.518 [BBOX][INFO] [device-1] dump type[run_event_log] succeed.
+2026-12-03 19:04:58.523 [BBOX][INFO] [device-1] dump type[debug_device_fw_log] succeed.
+2026-12-03 19:04:58.523 [BBOX][INFO] [device-1] bbox exception event(DUMP FORCE), dump end.
+2026-12-03 19:04:58.523 [BBOX][INFO] [device-2] bbox runtime data, dump start.
+2026-12-03 19:04:58.530 [BBOX][INFO] [device-2] bbox runtime data, dump end.
+2026-12-03 19:04:58.530 [BBOX][INFO] [device-2] bbox exception event(DUMP FORCE), dump start.
+2026-12-03 19:04:58.530 [BBOX][INFO] bootup stage(99)
+2026-12-03 19:04:58.531 [BBOX][INFO] [device-2] will stop dump on [debug_device_fw_log].
+2026-12-03 19:04:58.533 [BBOX][INFO] [device-2] dump type[hbm_sram] succeed.
+2026-12-03 19:04:58.534 [BBOX][INFO] [device-2] dump type[sram_snapshot] succeed.
+2026-12-03 19:04:58.538 [BBOX][INFO] [device-2] dump type[chip_dfx_min] succeed.
+2026-12-03 19:04:58.539 [BBOX][INFO] [device-2] dump type[chip_dfx_clink] succeed.
+2026-12-03 19:04:58.546 [BBOX][INFO] [device-2] dump type[hdr_snapshot] succeed.
+2026-12-03 19:04:58.622 [BBOX][INFO] [device-2] dump type[kernel_log] succeed.
+2026-12-03 19:04:58.629 [BBOX][INFO] [device-2] dump type[chip_dfx_full] succeed.
+2026-12-03 19:04:58.629 [BBOX][INFO] [device-2] dump type[ts_log] succeed.
+2026-12-03 19:04:58.630 [BBOX][INFO] [device-2] dump type[imp_log] succeed.
+2026-12-03 19:04:58.630 [BBOX][INFO] [device-2] dump type[imu_log] succeed.
+2026-12-03 19:04:58.630 [BBOX][INFO] [device-2] dump type[hsm_log] succeed.
+2026-12-03 19:04:58.632 [BBOX][INFO] [device-2] dump type[debug_device_os_log] succeed.
+2026-12-03 19:04:58.633 [BBOX][INFO] [device-2] dump type[sec_device_os_log] succeed.
+2026-12-03 19:04:58.634 [BBOX][INFO] [device-2] dump type[run_device_os_log] succeed.
+2026-12-03 19:04:58.635 [BBOX][INFO] [device-2] dump type[run_event_log] succeed.
+2026-12-03 19:04:58.641 [BBOX][INFO] [device-2] dump type[debug_device_fw_log] succeed.
+2026-12-03 19:04:58.641 [BBOX][INFO] [device-2] bbox exception event(DUMP FORCE), dump end.
+2026-12-03 19:04:58.641 [BBOX][INFO] [device-3] bbox runtime data, dump start.
+2026-12-03 19:04:58.648 [BBOX][INFO] [device-3] bbox runtime data, dump end.
+2026-12-03 19:04:58.648 [BBOX][INFO] [device-3] bbox exception event(DUMP FORCE), dump start.
+2026-12-03 19:04:58.648 [BBOX][INFO] bootup stage(99)
+2026-12-03 19:04:58.648 [BBOX][INFO] [device-3] will stop dump on [debug_device_fw_log].
+2026-12-03 19:04:58.651 [BBOX][INFO] [device-3] dump type[hbm_sram] succeed.
+2026-12-03 19:04:58.653 [BBOX][INFO] [device-3] dump type[sram_snapshot] succeed.
+2026-12-03 19:04:58.656 [BBOX][INFO] [device-3] dump type[chip_dfx_min] succeed.
+2026-12-03 19:04:58.657 [BBOX][INFO] [device-3] dump type[chip_dfx_clink] succeed.
+2026-12-03 19:04:58.664 [BBOX][INFO] [device-3] dump type[hdr_snapshot] succeed.
+2026-12-03 19:04:58.699 [MSNPUREPORT][INFO] Export logs to dir succeed: slog/dev-os-0
+2026-12-03 19:04:58.740 [MSNPUREPORT][INFO] Export logs to dir succeed: message/dev-os-5
+2026-12-03 19:04:58.740 [BBOX][INFO] [device-3] dump type[kernel_log] succeed.
+2026-12-03 19:04:58.742 [MSNPUREPORT][INFO] Export logs to dir succeed: slog/dev-os-1
+2026-12-03 19:04:58.747 [BBOX][INFO] [device-3] dump type[chip_dfx_full] succeed.
+2026-12-03 19:04:58.747 [BBOX][INFO] [device-3] dump type[ts_log] succeed.
+2026-12-03 19:04:58.748 [BBOX][INFO] [device-3] dump type[imp_log] succeed.
+2026-12-03 19:04:58.748 [BBOX][INFO] [device-3] dump type[imu_log] succeed.
+2026-12-03 19:04:58.749 [BBOX][INFO] [device-3] dump type[hsm_log] succeed.
+2026-12-03 19:04:58.750 [BBOX][INFO] [device-3] dump type[debug_device_os_log] succeed.
+2026-12-03 19:04:58.751 [BBOX][INFO] [device-3] dump type[sec_device_os_log] succeed.
+2026-12-03 19:04:58.752 [BBOX][INFO] [device-3] dump type[run_device_os_log] succeed.
+2026-12-03 19:04:58.753 [BBOX][INFO] [device-3] dump type[run_event_log] succeed.
+2026-12-03 19:04:58.759 [MSNPUREPORT][INFO] Export logs to dir succeed: slog/dev-os-6
+2026-12-03 19:04:58.761 [BBOX][INFO] [device-3] dump type[debug_device_fw_log] succeed.
+2026-12-03 19:04:58.762 [BBOX][INFO] [device-3] bbox exception event(DUMP FORCE), dump end.
+2026-12-03 19:04:58.762 [BBOX][INFO] [device-4] bbox runtime data, dump start.
+2026-12-03 19:04:58.786 [MSNPUREPORT][INFO] Export logs to dir succeed: slog/dev-os-7
+2026-12-03 19:04:58.803 [BBOX][INFO] [device-4] bbox runtime data, dump end.
+2026-12-03 19:04:58.804 [BBOX][INFO] [device-4] bbox exception event(DUMP FORCE), dump start.
+2026-12-03 19:04:58.804 [BBOX][INFO] bootup stage(99)
+2026-12-03 19:04:58.804 [BBOX][INFO] [device-4] will stop dump on [debug_device_fw_log].
+2026-12-03 19:04:58.807 [BBOX][INFO] [device-4] dump type[hbm_sram] succeed.
+2026-12-03 19:04:58.808 [BBOX][INFO] [device-4] dump type[sram_snapshot] succeed.
+2026-12-03 19:04:58.812 [BBOX][INFO] [device-4] dump type[chip_dfx_min] succeed.
+2026-12-03 19:04:58.813 [BBOX][INFO] [device-4] dump type[chip_dfx_clink] succeed.
+2026-12-03 19:04:58.820 [BBOX][INFO] [device-4] dump type[hdr_snapshot] succeed.
+2026-12-03 19:04:58.890 [MSNPUREPORT][INFO] Export logs to dir succeed: slog/dev-os-2
+2026-12-03 19:04:58.898 [BBOX][INFO] [device-4] dump type[kernel_log] succeed.
+2026-12-03 19:04:58.905 [BBOX][INFO] [device-4] dump type[chip_dfx_full] succeed.
+2026-12-03 19:04:58.906 [BBOX][INFO] [device-4] dump type[ts_log] succeed.
+2026-12-03 19:04:58.906 [BBOX][INFO] [device-4] dump type[imp_log] succeed.
+2026-12-03 19:04:58.907 [BBOX][INFO] [device-4] dump type[imu_log] succeed.
+2026-12-03 19:04:58.907 [BBOX][INFO] [device-4] dump type[hsm_log] succeed.
+2026-12-03 19:04:58.908 [BBOX][INFO] [device-4] dump type[debug_device_os_log] succeed.
+2026-12-03 19:04:58.909 [BBOX][INFO] [device-4] dump type[sec_device_os_log] succeed.
+2026-12-03 19:04:58.910 [BBOX][INFO] [device-4] dump type[run_device_os_log] succeed.
+2026-12-03 19:04:58.911 [BBOX][INFO] [device-4] dump type[run_event_log] succeed.
+2026-12-03 19:04:58.916 [BBOX][INFO] [device-4] dump type[debug_device_fw_log] succeed.
+2026-12-03 19:04:58.916 [BBOX][INFO] [device-4] bbox exception event(DUMP FORCE), dump end.
+2026-12-03 19:04:58.916 [BBOX][INFO] [device-5] bbox runtime data, dump start.
+2026-12-03 19:04:58.931 [BBOX][INFO] [device-5] bbox runtime data, dump end.
+2026-12-03 19:04:58.932 [BBOX][INFO] [device-5] bbox exception event(DUMP FORCE), dump start.
+2026-12-03 19:04:58.932 [BBOX][INFO] bootup stage(99)
+2026-12-03 19:04:58.932 [BBOX][INFO] [device-5] will stop dump on [debug_device_fw_log].
+2026-12-03 19:04:58.935 [BBOX][INFO] [device-5] dump type[hbm_sram] succeed.
+2026-12-03 19:04:58.936 [BBOX][INFO] [device-5] dump type[sram_snapshot] succeed.
+2026-12-03 19:04:58.940 [BBOX][INFO] [device-5] dump type[chip_dfx_min] succeed.
+2026-12-03 19:04:58.941 [BBOX][INFO] [device-5] dump type[chip_dfx_clink] succeed.
+2026-12-03 19:04:58.947 [BBOX][INFO] [device-5] dump type[hdr_snapshot] succeed.
+2026-12-03 19:04:58.984 [MSNPUREPORT][INFO] Export logs to dir succeed: slog/dev-os-3
+2026-12-03 19:04:59.001 [MSNPUREPORT][INFO] Export logs to dir succeed: slog/dev-os-0
+2026-12-03 19:04:59.015 [MSNPUREPORT][INFO] Export logs to dir succeed: stackcore/dev-os-0
+2026-12-03 19:04:59.027 [MSNPUREPORT][INFO] Export logs to dir succeed: slog/dev-os-6
+2026-12-03 19:04:59.029 [BBOX][INFO] [device-5] dump type[kernel_log] succeed.
+2026-12-03 19:04:59.036 [BBOX][INFO] [device-5] dump type[chip_dfx_full] succeed.
+2026-12-03 19:04:59.036 [BBOX][INFO] [device-5] dump type[ts_log] succeed.
+2026-12-03 19:04:59.037 [BBOX][INFO] [device-5] dump type[imp_log] succeed.
+2026-12-03 19:04:59.037 [BBOX][INFO] [device-5] dump type[imu_log] succeed.
+2026-12-03 19:04:59.037 [BBOX][INFO] [device-5] dump type[hsm_log] succeed.
+2026-12-03 19:04:59.039 [BBOX][INFO] [device-5] dump type[debug_device_os_log] succeed.
+2026-12-03 19:04:59.039 [BBOX][INFO] [device-5] dump type[sec_device_os_log] succeed.
+2026-12-03 19:04:59.040 [MSNPUREPORT][INFO] Export logs to dir succeed: slog/dev-os-1
+2026-12-03 19:04:59.040 [MSNPUREPORT][INFO] Export logs to dir succeed: stackcore/dev-os-6
+2026-12-03 19:04:59.041 [BBOX][INFO] [device-5] dump type[run_device_os_log] succeed.
+2026-12-03 19:04:59.041 [BBOX][INFO] [device-5] dump type[run_event_log] succeed.
+2026-12-03 19:04:59.043 [MSNPUREPORT][INFO] Export logs to dir succeed: slog/dev-os-7
+2026-12-03 19:04:59.047 [BBOX][INFO] [device-5] dump type[debug_device_fw_log] succeed.
+2026-12-03 19:04:59.047 [BBOX][INFO] [device-5] bbox exception event(DUMP FORCE), dump end.
+2026-12-03 19:04:59.047 [BBOX][INFO] [device-6] bbox runtime data, dump start.
+2026-12-03 19:04:59.052 [MSNPUREPORT][INFO] Export logs to dir succeed: stackcore/dev-os-1
+2026-12-03 19:04:59.054 [MSNPUREPORT][INFO] Export logs to dir succeed: stackcore/dev-os-7
+2026-12-03 19:04:59.058 [BBOX][INFO] [device-6] bbox runtime data, dump end.
+2026-12-03 19:04:59.059 [BBOX][INFO] [device-6] bbox exception event(DUMP FORCE), dump start.
+2026-12-03 19:04:59.059 [BBOX][INFO] bootup stage(99)
+2026-12-03 19:04:59.059 [BBOX][INFO] [device-6] will stop dump on [debug_device_fw_log].
+2026-12-03 19:04:59.062 [BBOX][INFO] [device-6] dump type[hbm_sram] succeed.
+2026-12-03 19:04:59.063 [BBOX][INFO] [device-6] dump type[sram_snapshot] succeed.
+2026-12-03 19:04:59.067 [BBOX][INFO] [device-6] dump type[chip_dfx_min] succeed.
+2026-12-03 19:04:59.067 [BBOX][INFO] [device-6] dump type[chip_dfx_clink] succeed.
+2026-12-03 19:04:59.074 [BBOX][INFO] [device-6] dump type[hdr_snapshot] succeed.
+2026-12-03 19:04:59.151 [MSNPUREPORT][INFO] Export logs to dir succeed: slog/dev-os-2
+2026-12-03 19:04:59.152 [BBOX][INFO] [device-6] dump type[kernel_log] succeed.
+2026-12-03 19:04:59.159 [BBOX][INFO] [device-6] dump type[chip_dfx_full] succeed.
+2026-12-03 19:04:59.159 [BBOX][INFO] [device-6] dump type[ts_log] succeed.
+2026-12-03 19:04:59.160 [BBOX][INFO] [device-6] dump type[imp_log] succeed.
+2026-12-03 19:04:59.160 [BBOX][INFO] [device-6] dump type[imu_log] succeed.
+2026-12-03 19:04:59.161 [BBOX][INFO] [device-6] dump type[hsm_log] succeed.
+2026-12-03 19:04:59.162 [BBOX][INFO] [device-6] dump type[debug_device_os_log] succeed.
+2026-12-03 19:04:59.163 [MSNPUREPORT][INFO] Export logs to dir succeed: stackcore/dev-os-2
+2026-12-03 19:04:59.163 [BBOX][INFO] [device-6] dump type[sec_device_os_log] succeed.
+2026-12-03 19:04:59.164 [BBOX][INFO] [device-6] dump type[run_device_os_log] succeed.
+2026-12-03 19:04:59.165 [BBOX][INFO] [device-6] dump type[run_event_log] succeed.
+2026-12-03 19:04:59.173 [BBOX][INFO] [device-6] dump type[debug_device_fw_log] succeed.
+2026-12-03 19:04:59.173 [BBOX][INFO] [device-6] bbox exception event(DUMP FORCE), dump end.
+2026-12-03 19:04:59.173 [BBOX][INFO] [device-7] bbox runtime data, dump start.
+2026-12-03 19:04:59.182 [BBOX][INFO] [device-7] bbox runtime data, dump end.
+2026-12-03 19:04:59.183 [BBOX][INFO] [device-7] bbox exception event(DUMP FORCE), dump start.
+2026-12-03 19:04:59.183 [BBOX][INFO] bootup stage(99)
+2026-12-03 19:04:59.183 [BBOX][INFO] [device-7] will stop dump on [debug_device_fw_log].
+2026-12-03 19:04:59.186 [BBOX][INFO] [device-7] dump type[hbm_sram] succeed.
+2026-12-03 19:04:59.187 [BBOX][INFO] [device-7] dump type[sram_snapshot] succeed.
+2026-12-03 19:04:59.191 [BBOX][INFO] [device-7] dump type[chip_dfx_min] succeed.
+2026-12-03 19:04:59.192 [BBOX][INFO] [device-7] dump type[chip_dfx_clink] succeed.
+2026-12-03 19:04:59.199 [BBOX][INFO] [device-7] dump type[hdr_snapshot] succeed.
+2026-12-03 19:04:59.242 [MSNPUREPORT][INFO] Export logs to dir succeed: system_info/dev-os-5
+2026-12-03 19:04:59.272 [MSNPUREPORT][INFO] Export logs to dir succeed: slog/dev-os-3
+2026-12-03 19:04:59.278 [BBOX][INFO] [device-7] dump type[kernel_log] succeed.
+2026-12-03 19:04:59.282 [MSNPUREPORT][INFO] Export logs to dir succeed: slog/dev-os-4
+2026-12-03 19:04:59.284 [MSNPUREPORT][INFO] Export logs to dir succeed: stackcore/dev-os-3
+2026-12-03 19:04:59.285 [BBOX][INFO] [device-7] dump type[chip_dfx_full] succeed.
+2026-12-03 19:04:59.285 [BBOX][INFO] [device-7] dump type[ts_log] succeed.
+2026-12-03 19:04:59.286 [BBOX][INFO] [device-7] dump type[imp_log] succeed.
+2026-12-03 19:04:59.286 [BBOX][INFO] [device-7] dump type[imu_log] succeed.
+2026-12-03 19:04:59.287 [BBOX][INFO] [device-7] dump type[hsm_log] succeed.
+2026-12-03 19:04:59.288 [BBOX][INFO] [device-7] dump type[debug_device_os_log] succeed.
+2026-12-03 19:04:59.289 [BBOX][INFO] [device-7] dump type[sec_device_os_log] succeed.
+2026-12-03 19:04:59.290 [BBOX][INFO] [device-7] dump type[run_device_os_log] succeed.
+2026-12-03 19:04:59.291 [BBOX][INFO] [device-7] dump type[run_event_log] succeed.
+2026-12-03 19:04:59.299 [BBOX][INFO] [device-7] dump type[debug_device_fw_log] succeed.
+2026-12-03 19:04:59.299 [BBOX][INFO] [device-7] bbox exception event(DUMP FORCE), dump end.
+2026-12-03 19:04:59.300 [BBOX][INFO] bbox dump thread stopped.
+2026-12-03 19:04:59.301 [MSNPUREPORT][INFO] Export logs to dir succeed: message/dev-os-0
+2026-12-03 19:04:59.331 [MSNPUREPORT][INFO] Export logs to dir succeed: message/dev-os-6
+2026-12-03 19:04:59.336 [MSNPUREPORT][INFO] Export logs to dir succeed: message/dev-os-7
+2026-12-03 19:04:59.339 [MSNPUREPORT][INFO] Export logs to dir succeed: message/dev-os-1
+2026-12-03 19:04:59.485 [MSNPUREPORT][INFO] Export logs to dir succeed: message/dev-os-2
+2026-12-03 19:04:59.531 [MSNPUREPORT][INFO] Export logs to dir succeed: slog/dev-os-4
+2026-12-03 19:04:59.546 [MSNPUREPORT][INFO] Export logs to dir succeed: stackcore/dev-os-4
+2026-12-03 19:04:59.577 [MSNPUREPORT][INFO] Export logs to dir succeed: message/dev-os-3
+2026-12-03 19:04:59.833 [MSNPUREPORT][INFO] Export logs to dir succeed: message/dev-os-4
+2026-12-03 19:04:59.999 [MSNPUREPORT][INFO] Export logs to dir succeed: system_info/dev-os-0
+2026-12-03 19:05:00.011 [MSNPUREPORT][INFO] Export logs to dir succeed: system_info/dev-os-1
+2026-12-03 19:05:00.015 [MSNPUREPORT][INFO] Export logs to dir succeed: system_info/dev-os-7
+2026-12-03 19:05:00.028 [MSNPUREPORT][INFO] Export logs to dir succeed: system_info/dev-os-6
+2026-12-03 19:05:00.216 [MSNPUREPORT][INFO] Export logs to dir succeed: system_info/dev-os-2
+2026-12-03 19:05:00.261 [MSNPUREPORT][INFO] Export logs to dir succeed: system_info/dev-os-3
+2026-12-03 19:05:00.505 [MSNPUREPORT][INFO] Export logs to dir succeed: system_info/dev-os-4
+2026-12-03 19:05:00.505 Export finished.
