@@ -26,3 +26,9 @@
 | 宿主 syslog | [故障时段的轮转日志](diagnostics/ascend950dt-dc-20261203/host/messages-20261203.gz) · [96 行 profiling 匹配记录](diagnostics/ascend950dt-dc-20261203/host/messages-20261203.profiling.log) · [采集时的当前日志](diagnostics/ascend950dt-dc-20261203/host/messages.gz)。轮转文件里 00:38 的探针记录覆盖设备 0–7。当前文件按相同条件检索为 0 行。 |
 
 37 宿主机原始采集目录为 `/home/z00949185/hy4-flash/logs/dc-profile-support-hS2YVj/`。附件解包前可在附件目录运行 `sha256sum -c SHA256SUMS`。[附件与校验清单](diagnostics/ascend950dt-dc-20261203/)
+
+
+[root@localhost ~]# npu-smi info -t board -i 1 | egrep -i "software|firmware"
+egrep: warning: egrep is obsolescent; using grep -E
+	Software Version               : 25.6.rc3.1
+	Firmware Version               : 7.0.9.1.b100
