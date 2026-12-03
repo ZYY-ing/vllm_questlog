@@ -1,0 +1,36 @@
+[INFO] Start profiling....
+NPU_ADD_OK 217673 9.0
+[INFO] Start export data in PROF_000001_20261202152428489_00217673FIJLRQGB.
+Wed 02 Dec 2026 15:24:33 [WARNING] [MSVP] [217748] msprof_entrance.py: Msprof analysis is parsing data as root, which may cause potential system security risks.
+Wed 02 Dec 2026 15:24:33 [INFO] [MSVP] [217748] prof_parallel_scheduler.py: PROF discovery finished: valid=1, pending=1.
+Wed 02 Dec 2026 15:24:33 [INFO] [MSVP] [217748] prof_parallel_scheduler.py: PROF execution mode: mode=SERIAL, workers=1, reason=SINGLE_TASK.
+Wed 02 Dec 2026 15:24:33 [INFO] [MSVP] [217748] msprof_cpp_pipeline.py: Full C pipeline is unavailable (RAW_DATA_MISSING); fall back to the existing flow.
+Wed 02 Dec 2026 15:24:33 [INFO] [MSVP] [217750] msprof_common.py: Start analyzing data in "/data/hy4-bench/msprof-smoke-ldQ4fV/raw/PROF_000001_20261202152428489_00217673FIJLRQGB/host" ...
+Wed 02 Dec 2026 15:24:33 [INFO] [MSVP] [217750] msprof_common.py: It may take few minutes, please be patient ...
+Wed 02 Dec 2026 15:24:33 [INFO] [MSVP] [217750] msprof_common.py: Analysis data in "/data/hy4-bench/msprof-smoke-ldQ4fV/raw/PROF_000001_20261202152428489_00217673FIJLRQGB/host" finished.
+Wed 02 Dec 2026 15:24:33 [WARNING] [MSVP] [217750] msprof_common.py: There is no file in /data/hy4-bench/msprof-smoke-ldQ4fV/raw/PROF_000001_20261202152428489_00217673FIJLRQGB/device_0/data. Collect data failed. More info could be found in the path of slog on your core.
+Wed 02 Dec 2026 15:24:33 [INFO] [MSVP] [217750] msprof_export.py: All collected data will be exported, path is: /data/hy4-bench/msprof-smoke-ldQ4fV/raw/PROF_000001_20261202152428489_00217673FIJLRQGB/device_0.
+Wed 02 Dec 2026 15:24:34 [WARNING] [MSVP] [217851] msprof_entrance.py: Msprof analysis is parsing data as root, which may cause potential system security risks.
+Wed 02 Dec 2026 15:24:34 [INFO] [MSVP] [217851] prof_parallel_scheduler.py: PROF discovery finished: valid=1, pending=1.
+Wed 02 Dec 2026 15:24:34 [INFO] [MSVP] [217851] prof_parallel_scheduler.py: PROF execution mode: mode=SERIAL, workers=1, reason=SINGLE_TASK.
+Wed 02 Dec 2026 15:24:34 [INFO] [MSVP] [217851] msprof_cpp_pipeline.py: Full C pipeline is unavailable (RAW_DATA_MISSING); fall back to the existing flow.
+Wed 02 Dec 2026 15:24:34 [INFO] [MSVP] [217853] msprof_export.py: The data in "/data/hy4-bench/msprof-smoke-ldQ4fV/raw/PROF_000001_20261202152428489_00217673FIJLRQGB/host" has been analyzed. Parsing phase will be skipped.
+Wed 02 Dec 2026 15:24:34 [WARNING] [MSVP] [217853] msprof_common.py: There is no file in /data/hy4-bench/msprof-smoke-ldQ4fV/raw/PROF_000001_20261202152428489_00217673FIJLRQGB/device_0/data. Collect data failed. More info could be found in the path of slog on your core.
+Wed 02 Dec 2026 15:24:34 [INFO] [MSVP] [217853] msprof_export.py: All collected data will be exported, path is: /data/hy4-bench/msprof-smoke-ldQ4fV/raw/PROF_000001_20261202152428489_00217673FIJLRQGB/device_0.
+Wed 02 Dec 2026 15:24:34 [INFO] [MSVP] [217853] msprof_export.py: There is no summary data to export for "/data/hy4-bench/msprof-smoke-ldQ4fV/raw/PROF_000001_20261202152428489_00217673FIJLRQGB/host"
+Wed 02 Dec 2026 15:24:34 [INFO] [MSVP] [217853] msprof_export.py: All collected data will be exported, path is: /data/hy4-bench/msprof-smoke-ldQ4fV/raw/PROF_000001_20261202152428489_00217673FIJLRQGB/device_0.
+Wed 02 Dec 2026 15:24:34 [INFO] [MSVP] [217853] msprof_export.py: There is no summary data to export for "/data/hy4-bench/msprof-smoke-ldQ4fV/raw/PROF_000001_20261202152428489_00217673FIJLRQGB/device_0"
+Wed 02 Dec 2026 15:24:34 [INFO] [MSVP] [217853] msprof_common.py: Start exporting summary output_file.
+Wed 02 Dec 2026 15:24:34 [INFO] [MSVP] [217853] msprof_common.py: End exporting summary output_file.The file is stored in the /data/hy4-bench/msprof-smoke-ldQ4fV/raw/PROF_000001_20261202152428489_00217673FIJLRQGB/mindstudio_profiler_output path.
+[INFO] Export all data in PROF_000001_20261202152428489_00217673FIJLRQGB done.
+[INFO] Start query data in PROF_000001_20261202152428489_00217673FIJLRQGB.
+Wed 02 Dec 2026 15:24:35 [WARNING] [MSVP] [217881] msprof_entrance.py: Msprof analysis is parsing data as root, which may cause potential system security risks.
+Job Info	Device ID	Dir Name	Collection Time           	Model ID	Iteration Number	Top Time Iteration	Rank ID	
+
+NA      	         	host    	2026-12-02 15:24:29.491285	N/A     	N/A             	N/A               	-1     	
+
+NA      	0        	device_0	2026-12-02 15:24:29.493798	N/A     	N/A             	N/A               	-1     	
+
+[INFO] Query all data in PROF_000001_20261202152428489_00217673FIJLRQGB done.
+[INFO] Profiling finished.
+[INFO] Process profiling data complete. Data is saved in /data/hy4-bench/msprof-smoke-ldQ4fV/raw/PROF_000001_20261202152428489_00217673FIJLRQGB

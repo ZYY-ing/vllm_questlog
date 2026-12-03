@@ -1,0 +1,8 @@
+[ERROR] DRV(7196,aicpu_scheduler):2026-12-02-23:24:31.470.701 [prof_ioctl_cmd.c:49][ascend][curpid:7196,7212][drv][prof][prof_open]Failed to open the prof device file. (error=2)
+[ERROR] DRV(7196,aicpu_scheduler):2026-12-02-23:24:31.470.710 [prof_ioctl_cmd.c:88][ascend][curpid:7196,7212][drv][prof][prof_ioctl]Invalid prof fd. (fd=-1)
+[ERROR] DRV(7196,aicpu_scheduler):2026-12-02-23:24:31.470.717 [prof_ioctl_cmd.c:235][ascend][curpid:7196,7212][drv][prof][prof_ioctl_register]Failed to register. (dev_id=0, chan_id=143, ret=-1)
+[ERROR] DRV(7196,aicpu_scheduler):2026-12-02-23:24:31.470.727 [prof_adapt_user.c:203][ascend][curpid:7196,7212][drv][prof][prof_user_register_channel]Failed to register channel to kernel. (dev_id=0, chan_id=143, ret=17)
+[ERROR] DRV(7196,aicpu_scheduler):2026-12-02-23:24:31.470.736 [prof_core.c:34][ascend][curpid:7196,7212][drv][prof][prof_core_register_channel]Failed to register channel to adapt. (dev_id=0, chan_id=143, ret=17)
+[ERROR] DRV(7196,aicpu_scheduler):2026-12-02-23:24:31.470.743 [prof_interface.c:68][ascend][curpid:7196,7212][drv][prof][prof_sample_register_inner]Failed to register channel. (dev_id=0, chan_id=143, ret=17, support_host_sample=0)
+[ERROR] PROFILING(7196,aicpu_scheduler):2026-12-02-23:24:31.470.754 [devprof_drv_aicpu.cpp:698] (tid:7212) Failed to regist aicpu sample ops, ret = 17.
+[ERROR] CCECPU(7196,aicpu_scheduler):2026-12-02-23:24:31.470.761 [profiling_adp.cc:174][tid:7212]:Failed init profiling(-1).

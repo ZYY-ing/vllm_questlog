@@ -1,0 +1,3 @@
+[ERROR] DRV(217673,python3.12):2026-12-02-15:24:29.494.994 [prof_chan_list.c:203][ascend][curpid:217673,217738][drv][prof][prof_update_chan_list]Failed to get channels from adapt. (dev_id=0, ret=62)
+[ERROR] DRV(217673,python3.12):2026-12-02-15:24:29.494.997 [prof_interface.c:128][ascend][curpid:217673,217738][drv][prof][prof_drv_get_channels]Failed to get channels. (dev_id=0, ret=62)
+[ERROR] PROFILING(217673,python3.12):2026-12-02-15:24:29.495.004 [job_device_soc.cpp:158] (tid:217738) [JobDeviceSoc::StartProf]Failed to GetAllChannels, devIndexId: 0

@@ -1,0 +1,55 @@
+msnpureport/system_info/dev-os-0/start_dmesg/start_dmesg_log.log
+1339 [    8.810574][ T1528] [ascend] [dms_module] [dms_get_mode_from_cmdline 126] <dms_cc_running_:1528:1528> Get mode from cmdline. (key=cc_mode=; val=0)
+1340 [    8.810587][ T1528] [ascend] [ERROR] [dms_module] [dms_parse_cmdline_by_key 79] <dms_cc_running_:1528:1528> Find key in cmdline failed! (key=crypto_mode=)
+1341 [    8.810596][ T1528] [ascend] [ERROR] [dms_module] [dms_cc_running_mode_init 389] <dms_cc_running_:1528:1528> Unable to get crypto info from cmdline. (ret=-22)
+1371 [    8.939937][ T1544] [ascend] [ERROR] [drv_prof] [prof_check_confidental_compute_mode 58] <insmod:1544,1544,0> Failed to get cc_mode via soc resmng. (ret=-2)
+1372 [    8.939947][ T1544] [ascend] [drv_prof] [prof_module_init 82] <insmod:1544,1544,0> CPU is currently in confidential computing mode, and prof drv is disabled.
+
+msnpureport/system_info/dev-os-1/start_dmesg/start_dmesg_log.log
+1358 [    8.822317][ T1525] [ascend] [dms_module] [dms_get_mode_from_cmdline 126] <dms_cc_running_:1525:1525> Get mode from cmdline. (key=cc_mode=; val=0)
+1359 [    8.822330][ T1525] [ascend] [ERROR] [dms_module] [dms_parse_cmdline_by_key 79] <dms_cc_running_:1525:1525> Find key in cmdline failed! (key=crypto_mode=)
+1360 [    8.822340][ T1525] [ascend] [ERROR] [dms_module] [dms_cc_running_mode_init 389] <dms_cc_running_:1525:1525> Unable to get crypto info from cmdline. (ret=-22)
+1390 [    8.954450][ T1541] [ascend] [ERROR] [drv_prof] [prof_check_confidental_compute_mode 58] <insmod:1541,1541,0> Failed to get cc_mode via soc resmng. (ret=-2)
+1391 [    8.954460][ T1541] [ascend] [drv_prof] [prof_module_init 82] <insmod:1541,1541,0> CPU is currently in confidential computing mode, and prof drv is disabled.
+
+msnpureport/system_info/dev-os-2/start_dmesg/start_dmesg_log.log
+1387 [    8.822967][ T1527] [ascend] [dms_module] [dms_get_mode_from_cmdline 126] <dms_cc_running_:1527:1527> Get mode from cmdline. (key=cc_mode=; val=0)
+1388 [    8.822985][ T1527] [ascend] [ERROR] [dms_module] [dms_parse_cmdline_by_key 79] <dms_cc_running_:1527:1527> Find key in cmdline failed! (key=crypto_mode=)
+1389 [    8.822995][ T1527] [ascend] [ERROR] [dms_module] [dms_cc_running_mode_init 389] <dms_cc_running_:1527:1527> Unable to get crypto info from cmdline. (ret=-22)
+1419 [    8.950374][ T1543] [ascend] [ERROR] [drv_prof] [prof_check_confidental_compute_mode 58] <insmod:1543,1543,0> Failed to get cc_mode via soc resmng. (ret=-2)
+1420 [    8.950384][ T1543] [ascend] [drv_prof] [prof_module_init 82] <insmod:1543,1543,0> CPU is currently in confidential computing mode, and prof drv is disabled.
+
+msnpureport/system_info/dev-os-3/start_dmesg/start_dmesg_log.log
+1358 [    8.808448][ T1528] [ascend] [dms_module] [dms_get_mode_from_cmdline 126] <dms_cc_running_:1528:1528> Get mode from cmdline. (key=cc_mode=; val=0)
+1359 [    8.808461][ T1528] [ascend] [ERROR] [dms_module] [dms_parse_cmdline_by_key 79] <dms_cc_running_:1528:1528> Find key in cmdline failed! (key=crypto_mode=)
+1360 [    8.808470][ T1528] [ascend] [ERROR] [dms_module] [dms_cc_running_mode_init 389] <dms_cc_running_:1528:1528> Unable to get crypto info from cmdline. (ret=-22)
+1390 [    8.937240][ T1544] [ascend] [ERROR] [drv_prof] [prof_check_confidental_compute_mode 58] <insmod:1544,1544,0> Failed to get cc_mode via soc resmng. (ret=-2)
+1391 [    8.937251][ T1544] [ascend] [drv_prof] [prof_module_init 82] <insmod:1544,1544,0> CPU is currently in confidential computing mode, and prof drv is disabled.
+
+msnpureport/system_info/dev-os-4/start_dmesg/start_dmesg_log.log
+1339 [    8.817942][ T1528] [ascend] [dms_module] [dms_get_mode_from_cmdline 126] <dms_cc_running_:1528:1528> Get mode from cmdline. (key=cc_mode=; val=0)
+1340 [    8.817956][ T1528] [ascend] [ERROR] [dms_module] [dms_parse_cmdline_by_key 79] <dms_cc_running_:1528:1528> Find key in cmdline failed! (key=crypto_mode=)
+1341 [    8.817965][ T1528] [ascend] [ERROR] [dms_module] [dms_cc_running_mode_init 389] <dms_cc_running_:1528:1528> Unable to get crypto info from cmdline. (ret=-22)
+1371 [    8.947691][ T1544] [ascend] [ERROR] [drv_prof] [prof_check_confidental_compute_mode 58] <insmod:1544,1544,0> Failed to get cc_mode via soc resmng. (ret=-2)
+1372 [    8.947700][ T1544] [ascend] [drv_prof] [prof_module_init 82] <insmod:1544,1544,0> CPU is currently in confidential computing mode, and prof drv is disabled.
+
+msnpureport/system_info/dev-os-5/start_dmesg/start_dmesg_log.log
+1377 [    8.830482][ T1529] [ascend] [dms_module] [dms_get_mode_from_cmdline 126] <dms_cc_running_:1529:1529> Get mode from cmdline. (key=cc_mode=; val=0)
+1378 [    8.830501][ T1529] [ascend] [ERROR] [dms_module] [dms_parse_cmdline_by_key 79] <dms_cc_running_:1529:1529> Find key in cmdline failed! (key=crypto_mode=)
+1379 [    8.830511][ T1529] [ascend] [ERROR] [dms_module] [dms_cc_running_mode_init 389] <dms_cc_running_:1529:1529> Unable to get crypto info from cmdline. (ret=-22)
+1409 [    8.956699][ T1546] [ascend] [ERROR] [drv_prof] [prof_check_confidental_compute_mode 58] <insmod:1546,1546,0> Failed to get cc_mode via soc resmng. (ret=-2)
+1410 [    8.956709][ T1546] [ascend] [drv_prof] [prof_module_init 82] <insmod:1546,1546,0> CPU is currently in confidential computing mode, and prof drv is disabled.
+
+msnpureport/system_info/dev-os-6/start_dmesg/start_dmesg_log.log
+1339 [    8.801469][ T1528] [ascend] [dms_module] [dms_get_mode_from_cmdline 126] <dms_cc_running_:1528:1528> Get mode from cmdline. (key=cc_mode=; val=0)
+1340 [    8.801482][ T1528] [ascend] [ERROR] [dms_module] [dms_parse_cmdline_by_key 79] <dms_cc_running_:1528:1528> Find key in cmdline failed! (key=crypto_mode=)
+1341 [    8.801491][ T1528] [ascend] [ERROR] [dms_module] [dms_cc_running_mode_init 389] <dms_cc_running_:1528:1528> Unable to get crypto info from cmdline. (ret=-22)
+1371 [    8.931241][ T1544] [ascend] [ERROR] [drv_prof] [prof_check_confidental_compute_mode 58] <insmod:1544,1544,0> Failed to get cc_mode via soc resmng. (ret=-2)
+1372 [    8.931250][ T1544] [ascend] [drv_prof] [prof_module_init 82] <insmod:1544,1544,0> CPU is currently in confidential computing mode, and prof drv is disabled.
+
+msnpureport/system_info/dev-os-7/start_dmesg/start_dmesg_log.log
+1346 [    8.805884][ T1528] [ascend] [dms_module] [dms_get_mode_from_cmdline 126] <dms_cc_running_:1528:1528> Get mode from cmdline. (key=cc_mode=; val=0)
+1347 [    8.805898][ T1528] [ascend] [ERROR] [dms_module] [dms_parse_cmdline_by_key 79] <dms_cc_running_:1528:1528> Find key in cmdline failed! (key=crypto_mode=)
+1348 [    8.805907][ T1528] [ascend] [ERROR] [dms_module] [dms_cc_running_mode_init 389] <dms_cc_running_:1528:1528> Unable to get crypto info from cmdline. (ret=-22)
+1378 [    8.935074][ T1544] [ascend] [ERROR] [drv_prof] [prof_check_confidental_compute_mode 58] <insmod:1544,1544,0> Failed to get cc_mode via soc resmng. (ret=-2)
+1379 [    8.935084][ T1544] [ascend] [drv_prof] [prof_module_init 82] <insmod:1544,1544,0> CPU is currently in confidential computing mode, and prof drv is disabled.

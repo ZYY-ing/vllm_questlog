@@ -1,0 +1,17 @@
+ascend_log_20261203174911/network_info_data_20261203174912/2026-12-03-17-50-55/slog/dev-os-0/debug/device-app-620469/device-app-620469_20261202232435466.log:1
+[ERROR] DRV(7196,aicpu_scheduler):2026-12-02-23:24:31.470.701 [prof_ioctl_cmd.c:49][ascend][curpid:7196,7212][drv][prof][prof_open]Failed to open the prof device file. (error=2)
+
+ascend_log_20261203174911/network_info_data_20261203174912/2026-12-03-17-50-55/slog/dev-os-0/debug/device-app-729915/device-app-729915_20261203003256831.log:1
+[ERROR] DRV(18236,aicpu_scheduler):2026-12-03-00:32:52.832.539 [prof_ioctl_cmd.c:49][ascend][curpid:18236,18251][drv][prof][prof_open]Failed to open the prof device file. (error=2)
+
+ascend_log_20261203174911/network_info_data_20261203174912/2026-12-03-17-50-55/slog/dev-os-7/debug/device-app-2524955/device-app-2524955_20261202035946249.log:1
+[ERROR] DRV(6369,aicpu_scheduler):2026-12-02-03:59:42.258.902 [prof_ioctl_cmd.c:49][ascend][curpid:6369,6384][drv][prof][prof_open]Failed to open the prof device file. (error=2)
+
+ascend_log_20261203174911/network_info_data_20261203174912/2026-12-03-17-49-12/slog/dev-os-0/debug/device-app-620469/device-app-620469_20261202232435466.log:1
+[ERROR] DRV(7196,aicpu_scheduler):2026-12-02-23:24:31.470.701 [prof_ioctl_cmd.c:49][ascend][curpid:7196,7212][drv][prof][prof_open]Failed to open the prof device file. (error=2)
+
+ascend_log_20261203174911/network_info_data_20261203174912/2026-12-03-17-49-12/slog/dev-os-0/debug/device-app-729915/device-app-729915_20261203003256831.log:1
+[ERROR] DRV(18236,aicpu_scheduler):2026-12-03-00:32:52.832.539 [prof_ioctl_cmd.c:49][ascend][curpid:18236,18251][drv][prof][prof_open]Failed to open the prof device file. (error=2)
+
+ascend_log_20261203174911/network_info_data_20261203174912/2026-12-03-17-49-12/slog/dev-os-7/debug/device-app-2524955/device-app-2524955_20261202035946249.log:1
+[ERROR] DRV(6369,aicpu_scheduler):2026-12-02-03:59:42.258.902 [prof_ioctl_cmd.c:49][ascend][curpid:6369,6384][drv][prof][prof_open]Failed to open the prof device file. (error=2)
