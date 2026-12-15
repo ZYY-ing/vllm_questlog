@@ -10,3 +10,7 @@ bash ./scripts/start-dev.sh
 访问平台：浏览器打开 https://localhost/（自签证书需信任），登录后从侧边栏进入各子应用使用。
 
 生产部署：先执行 ./scripts/build-all-frontend.sh 构建前端，再执行 ./scripts/start-prod.sh 启动。
+
+
+
+https://github.com/aaaakai/vllm-ascend/commit/925065ecf99d6ee7648bccdc8b1210725fb4f303
