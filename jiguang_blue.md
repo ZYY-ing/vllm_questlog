@@ -49,3 +49,9 @@ https://github.com/aaaakai/vllm-ascend/commit/925065ecf99d6ee7648bccdc8b1210725f
 135
 106
 177
+
+
+
+
+
+.36/.37 的跨机 KV 传输走 MooncakeConnectorV2 → MemFabric → DEVICE_URMA。P/D 两端共 28 条引擎初始化记录都确认了这个协议。两端都设了 MF_DEVICE_URMA_ENABLE_UBOE=1，但 D 端有 hccn_tool no valid ipaddr 警告，现有日志还不能确认实际物理链路是 UBoE 还是原生 UB。请求转发走 HTTP，日志里的 tcp:// 是 MemFabric 的协调地址。
