@@ -1,0 +1,201 @@
+prefill
+
+#!/usr/bin/env bash
+set -eo pipefail
+: "${HY4_P4D4_RUNTIME:?Run this template through start_pd.sh}"
+export ASCEND_RT_VISIBLE_DEVICES=0,1,2,3
+export HCCL_IF_BASE_PORT=$((48600 + $4 * 100))
+exec python3 "$HY4_P4D4_RUNTIME/bin/vllm" serve /xxxx/hy4flash-w4a4-prefill-ceilx-engram-rtg16 \
+  --host 127.0.0.1 --port "$2" \
+  --tensor-parallel-size "$7" --prefill-context-parallel-size "$8" --pipeline-parallel-size "$9" \
+  --data-parallel-size "$3" --data-parallel-size-local 1 \
+  --data-parallel-external-lb --data-parallel-rank "$4" \
+  --data-parallel-address "$5" --api-server-count 1 --device-ids "$1" \
+  --data-parallel-rpc-port "$6" \
+  --served-model-name hy4-flash \
+  --tool-call-parser hy_v4 \
+  --reasoning-parser hy_v4 \
+  --enable-auto-tool-choice \
+  --enable-hybrid-kv-cache-manager \
+  --quantization ascend \
+  --engram-config '{"cpu_offload":true,"dp_shared_memory":true}' \
+  --max-num-seqs 128 \
+  --max-model-len 262144 \
+  --max-num-batched-tokens 4096 \
+  --enable-expert-parallel \
+  --trust-remote-code \
+  --limit-mm-per-prompt '{"image":0,"video":0}' \
+  --kv-cache-dtype fp8 \
+  --attention_config.indexer_kv_dtype fp8 \
+  --gpu-memory-utilization 0.85 \
+  --enable-prefix-caching \
+  --enforce-eager \
+  --seed 1024 \
+  --compilation-config '{"mode":0,"cudagraph_mode":"NONE"}' \
+  --kv-transfer-config '{"kv_connector":"MooncakeConnectorV2","kv_role":"kv_producer","kv_port":30000,"engine_id":"hy4-p4d4-p-1795082110","kv_connector_extra_config":{"ascend_local_comm_res_path":"/home/z00949185/hy4-flash/ub_endpoints","prefill":{"tp_size":1,"dp_size":4,"pp_size":1},"decode":{"tp_size":1,"dp_size":4},"extra_config":{"hixl_engine":{"options":{"GlobalResourceConfig":{"comm_resource_config.link_priority":"PEER2PEER"}}}}}}' \
+  --additional-config '{"enable_mlapo":false,"enable_fused_mc2":0,"multistream_overlap_shared_expert":true,"ascend_compilation_config":{"enable_npugraph_ex":false},"enable_flashcomm1":false,"enable_shared_expert_dp":true}' \
+  --profiler-config '{"profiler": "torch", "torch_profiler_dir": "/xxxx/P4D4/prefill", "torch_profiler_with_stack": false}'
+
+decode
+
+#!/usr/bin/env bash
+set -eo pipefail
+: "${HY4_P4D4_RUNTIME:?Run this template through start_pd.sh}"
+export VLLM_USE_FASTOKENS=1
+export PYTHONHASHSEED=0
+export ASCEND_RT_VISIBLE_DEVICES=4,5,6,7
+export HCCL_IF_BASE_PORT=$((47600 + $4 * 100))
+exec python3 "$HY4_P4D4_RUNTIME/bin/vllm" serve /xxxx/hy4flash-w4a8-ceilx-engram-int8g16 \
+  --host 127.0.0.1 --port "$2" \
+  --tensor-parallel-size "$7" --prefill-context-parallel-size "$8" --pipeline-parallel-size "$9" \
+  --data-parallel-size "$3" --data-parallel-size-local 1 \
+  --data-parallel-external-lb --data-parallel-rank "$4" \
+  --data-parallel-address "$5" --api-server-count 1 --device-ids "$1" \
+  --data-parallel-rpc-port "$6" \
+  --served-model-name hy4-flash \
+  --tool-call-parser hy_v4 \
+  --reasoning-parser hy_v4 \
+  --enable-auto-tool-choice \
+  --enable-hybrid-kv-cache-manager \
+  --engram-config '{"cpu_offload":true,"dp_shared_memory":true}' \
+  --max-num-seqs 128 \
+  --max-model-len 262144 \
+  --max-num-batched-tokens 4096 \
+  --enable-expert-parallel \
+  --trust-remote-code \
+  --limit-mm-per-prompt '{"image":0,"video":0}' \
+  --quantization ascend --kv-cache-dtype fp8 \
+  --attention_config.indexer_kv_dtype fp8 \
+  --gpu-memory-utilization 0.85 \
+  --enable-prefix-caching \
+  --seed 1024 \
+  --compilation-config '{"mode":0,"cudagraph_mode":"FULL_DECODE_ONLY","decode_cudagraph_capture_request_sizes":[1,2,3,4,5,6,7,8,16,32,64,128],"max_decode_cudagraph_capture_tokens":512}' \
+  --speculative-config '{"method":"dfly","num_speculative_tokens":5}' \
+  --kv-transfer-config '{"kv_connector":"MooncakeConnectorV2","kv_role":"kv_consumer","kv_port":30100,"engine_id":"hy4-p4d4-d-1795082110","kv_connector_extra_config":{"ascend_local_comm_res_path":"/home/z00949185/hy4-flash/ub_endpoints","prefill":{"tp_size":1,"dp_size":4,"pp_size":1},"decode":{"tp_size":1,"dp_size":4},"extra_config":{"hixl_engine":{"options":{"GlobalResourceConfig":{"comm_resource_config.link_priority":"PEER2PEER"}}}}}}' \
+  --additional-config '{"enable_mlapo":false,"enable_fused_mc2":0,"multistream_overlap_shared_expert":true,"enable_flashcomm1":false,"ascend_compilation_config":{"enable_npugraph_ex":false},"scheduler_config":{"recompute_scheduler_enable":true}}' \
+  --profiler-config '{"profiler": "torch", "torch_profiler_dir": "/xxxx/decode", "torch_profiler_with_stack": false}' \
+  --cudagraph-metrics
+
+
+
+
+2026-12-16 15:03:32,129] [ais_bench] [[32mINFO[0m] Performance Results of task [vllm-api-stream-chat/gsm8k]: 
+╒══════════════════════════╤═════════╤═══════════════════╤═══════════════════╤════════════════════╤═══════════════════╤═══════════════════╤═══════════════════╤════════════════════╤═════╕
+│ Performance Parameters   │ Stage   │ Average           │ Min               │ Max                │ Median            │ P75               │ P90               │ P99                │  N  │
+╞══════════════════════════╪═════════╪═══════════════════╪═══════════════════╪════════════════════╪═══════════════════╪═══════════════════╪═══════════════════╪════════════════════╪═════╡
+│ E2EL                     │ total   │ 2724.6 ms         │ 1484.1 ms         │ 3291.9 ms          │ 2816.2 ms         │ 3153.6 ms         │ 3241.0 ms         │ 3288.8 ms          │ 32  │
+├──────────────────────────┼─────────┼───────────────────┼───────────────────┼────────────────────┼───────────────────┼───────────────────┼───────────────────┼────────────────────┼─────┤
+│ TTFT                     │ total   │ 2724.3 ms         │ 1483.9 ms         │ 3291.7 ms          │ 2816.1 ms         │ 3153.4 ms         │ 3240.9 ms         │ 3288.4 ms          │ 32  │
+├──────────────────────────┼─────────┼───────────────────┼───────────────────┼────────────────────┼───────────────────┼───────────────────┼───────────────────┼────────────────────┼─────┤
+│ ITL                      │ total   │ 0.1 ms            │ 0.0 ms            │ 1.9 ms             │ 0.1 ms            │ 0.1 ms            │ 0.2 ms            │ 1.3 ms             │ 32  │
+├──────────────────────────┼─────────┼───────────────────┼───────────────────┼────────────────────┼───────────────────┼───────────────────┼───────────────────┼────────────────────┼─────┤
+│ InputTokens              │ total   │ 16384.0           │ 16384.0           │ 16384.0            │ 16384.0           │ 16384.0           │ 16384.0           │ 16384.0            │ 32  │
+├──────────────────────────┼─────────┼───────────────────┼───────────────────┼────────────────────┼───────────────────┼───────────────────┼───────────────────┼────────────────────┼─────┤
+│ OutputTokens             │ total   │ 1.0               │ 1.0               │ 1.0                │ 1.0               │ 1.0               │ 1.0               │ 1.0                │ 32  │
+├──────────────────────────┼─────────┼───────────────────┼───────────────────┼────────────────────┼───────────────────┼───────────────────┼───────────────────┼────────────────────┼─────┤
+│ OutputTokenThroughput    │ total   │ 0.3803 token/s    │ 0.3038 token/s    │ 0.6738 token/s     │ 0.3551 token/s    │ 0.4162 token/s    │ 0.5136 token/s    │ 0.6287 token/s     │ 32  │
+├──────────────────────────┼─────────┼───────────────────┼───────────────────┼────────────────────┼───────────────────┼───────────────────┼───────────────────┼────────────────────┼─────┤
+│ PrefillTokenThroughput   │ total   │ 6231.8123 token/s │ 4977.3157 token/s │ 11041.1367 token/s │ 5818.0527 token/s │ 6819.6792 token/s │ 8414.9242 token/s │ 10304.9003 token/s │ 32  │
+╘══════════════════════════╧═════════╧═══════════════════╧═══════════════════╧════════════════════╧═══════════════════╧═══════════════════╧═══════════════════╧════════════════════╧═════╛
+╒═════════════════════════╤═════════╤════════════════════╕
+│ Common Metric           │ Stage   │ Value              │
+╞═════════════════════════╪═════════╪════════════════════╡
+│ Benchmark Duration      │ total   │ 11661.0639 ms      │
+├─────────────────────────┼─────────┼────────────────────┤
+│ Total Requests          │ total   │ 32                 │
+├─────────────────────────┼─────────┼────────────────────┤
+│ Failed Requests         │ total   │ 0                  │
+├─────────────────────────┼─────────┼────────────────────┤
+│ Success Requests        │ total   │ 32                 │
+├─────────────────────────┼─────────┼────────────────────┤
+│ Concurrency             │ total   │ 7.4767             │
+├─────────────────────────┼─────────┼────────────────────┤
+│ Max Concurrency         │ total   │ 8                  │
+├─────────────────────────┼─────────┼────────────────────┤
+│ Request Throughput      │ total   │ 2.7442 req/s       │
+├─────────────────────────┼─────────┼────────────────────┤
+│ Total Input Tokens      │ total   │ 524288             │
+├─────────────────────────┼─────────┼────────────────────┤
+│ Total Generated Tokens  │ total   │ 32                 │
+├─────────────────────────┼─────────┼────────────────────┤
+│ Input Token Throughput  │ total   │ 44960.5632 token/s │
+├─────────────────────────┼─────────┼────────────────────┤
+│ Output Token Throughput │ total   │ 2.7442 token/s     │
+├─────────────────────────┼─────────┼────────────────────┤
+│ Total Token Throughput  │ total   │ 44963.3073 token/s │
+╘═════════════════════════╧═════════╧════════════════════╛
+[2026-12-16 15:03:32,133] [ais_bench] [[32mINFO[0m] Performance Result files located in /home/z00949185/hy4-flash/scripts/P4D4/runs/newpaser4096-six-1797432884716-case1-c8/outputs/20261216_150258/performances/vllm-api-stream-chat.
+2026-12-16 15:03:33,600 - INFO - [完成] 全量数据集测试完成，结果保存在aisbench_result.csv
+2026-12-16 15:03:33,601 - INFO - {'current_time': '2026-12-16 15:03:33', 'input_len': 16384.0, 'output_len': 1.0, 'total_req': 32.0, 'max_cc': '8', 'cc': 7.4767, 'rr': '0', 'repeat_rate': 0.0, 'TTFT avg': 2724.3, 'TTFT P90': 3240.9, 'TPOT avg': 99999, 'TPOT SLO_P90': 99999, 'E2E_time': 11.6610639, 'output_throughput': 2.7442, 'single_output_throughput': 2.7442, 'E2E_throughput': 44963.3073, 'single_E2E_throughput': 44963.3073, 'qps': 2.7442, 'qpm': 164.65200000000002, 'input_token_throughput': 44960.5632, 'prefill_token_throughput': 9999, 'E2EL avg': 2724.6, 'E2EL P90': 3241.0}
+2026-12-16 15:03:33,602 - INFO - aisbench.log copied to: /home/z00949185/hy4-flash/scripts/P4D4/runs/newpaser4096-six-1797432884716-case1-c8/outputs/20261216_150258
+2026-12-16 15:03:33,602 - INFO - aisbench.log saved at current directory: /home/z00949185/hy4-flash/scripts/P4D4/runs/newpaser4096-six-1797432884716-case1-c8/client/tools
+2026-12-16 15:03:33,606 - INFO - 创建新文件并写入数据
+
+
+[2026-12-16 15:07:04,502] [ais_bench] [[32mINFO[0m] Performance Results of task [vllm-api-stream-chat/gsm8k]: 
+╒══════════════════════════╤═════════╤════════════════════╤════════════════════╤════════════════════╤════════════════════╤════════════════════╤════════════════════╤════════════════════╤═════╕
+│ Performance Parameters   │ Stage   │ Average            │ Min                │ Max                │ Median             │ P75                │ P90                │ P99                │  N  │
+╞══════════════════════════╪═════════╪════════════════════╪════════════════════╪════════════════════╪════════════════════╪════════════════════╪════════════════════╪════════════════════╪═════╡
+│ E2EL                     │ total   │ 7303.4 ms          │ 1613.6 ms          │ 8707.3 ms          │ 7839.7 ms          │ 8149.9 ms          │ 8417.6 ms          │ 8626.2 ms          │ 128 │
+├──────────────────────────┼─────────┼────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────────────────┼─────┤
+│ TTFT                     │ total   │ 7303.3 ms          │ 1613.5 ms          │ 8707.3 ms          │ 7839.5 ms          │ 8149.8 ms          │ 8417.5 ms          │ 8626.1 ms          │ 128 │
+├──────────────────────────┼─────────┼────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────────────────┼─────┤
+│ ITL                      │ total   │ 0.1 ms             │ 0.0 ms             │ 0.2 ms             │ 0.1 ms             │ 0.1 ms             │ 0.1 ms             │ 0.2 ms             │ 128 │
+├──────────────────────────┼─────────┼────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────────────────┼─────┤
+│ InputTokens              │ total   │ 131072.0           │ 131072.0           │ 131072.0           │ 131072.0           │ 131072.0           │ 131072.0           │ 131072.0           │ 128 │
+├──────────────────────────┼─────────┼────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────────────────┼─────┤
+│ OutputTokens             │ total   │ 1.0                │ 1.0                │ 1.0                │ 1.0                │ 1.0                │ 1.0                │ 1.0                │ 128 │
+├──────────────────────────┼─────────┼────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────────────────┼─────┤
+│ OutputTokenThroughput    │ total   │ 0.1561 token/s     │ 0.1148 token/s     │ 0.6197 token/s     │ 0.1276 token/s     │ 0.1331 token/s     │ 0.2271 token/s     │ 0.5874 token/s     │ 128 │
+├──────────────────────────┼─────────┼────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────────────────┼─────┤
+│ PrefillTokenThroughput   │ total   │ 20456.2774 token/s │ 15053.1944 token/s │ 81234.0631 token/s │ 16719.3475 token/s │ 17449.5962 token/s │ 29773.5697 token/s │ 77005.3909 token/s │ 128 │
+╘══════════════════════════╧═════════╧════════════════════╧════════════════════╧════════════════════╧════════════════════╧════════════════════╧════════════════════╧════════════════════╧═════╛
+╒═════════════════════════╤═════════╤═════════════════════╕
+│ Common Metric           │ Stage   │ Value               │
+╞═════════════════════════╪═════════╪═════════════════════╡
+│ Benchmark Duration      │ total   │ 32894.1626 ms       │
+├─────────────────────────┼─────────┼─────────────────────┤
+│ Total Requests          │ total   │ 128                 │
+├─────────────────────────┼─────────┼─────────────────────┤
+│ Failed Requests         │ total   │ 0                   │
+├─────────────────────────┼─────────┼─────────────────────┤
+│ Success Requests        │ total   │ 128                 │
+├─────────────────────────┼─────────┼─────────────────────┤
+│ Concurrency             │ total   │ 28.4197             │
+├─────────────────────────┼─────────┼─────────────────────┤
+│ Max Concurrency         │ total   │ 32                  │
+├─────────────────────────┼─────────┼─────────────────────┤
+│ Request Throughput      │ total   │ 3.8913 req/s        │
+├─────────────────────────┼─────────┼─────────────────────┤
+│ Total Input Tokens      │ total   │ 16777216            │
+├─────────────────────────┼─────────┼─────────────────────┤
+│ Total Generated Tokens  │ total   │ 128                 │
+├─────────────────────────┼─────────┼─────────────────────┤
+│ Input Token Throughput  │ total   │ 510036.2696 token/s │
+├─────────────────────────┼─────────┼─────────────────────┤
+│ Output Token Throughput │ total   │ 3.8913 token/s      │
+├─────────────────────────┼─────────┼─────────────────────┤
+│ Total Token Throughput  │ total   │ 510040.1609 token/s │
+╘═════════════════════════╧═════════╧═════════════════════╛
+[2026-12-16 15:07:04,505] [ais_bench] [[32mINFO[0m] Performance Result files located in /home/z00949185/hy4-flash/scripts/P4D4/runs/newpaser4096-six-1797432884716-case2-c32/outputs/20261216_150605/performances/vllm-api-stream-chat.
+2026-12-16 15:07:05,856 - INFO - [完成] 全量数据集测试完成，结果保存在aisbench_result.csv
+2026-12-16 15:07:05,864 - INFO - queries: normal={0: 5859104}, external={0: 1258976}
+2026-12-16 15:07:05,865 - INFO - hits: normal={0: 4600128}, external={0: 0}
+2026-12-16 15:07:05,867 - INFO - queries: normal={1: 5859080}, external={1: 1258952}
+2026-12-16 15:07:05,868 - INFO - hits: normal={1: 4600128}, external={1: 0}
+2026-12-16 15:07:05,868 - INFO - queries: normal={3: 5859080}, external={3: 1258952}
+2026-12-16 15:07:05,869 - INFO - hits: normal={3: 4600128}, external={3: 0}
+2026-12-16 15:07:05,869 - INFO - queries: normal={2: 5859080}, external={2: 1258952}
+2026-12-16 15:07:05,869 - INFO - hits: normal={2: 4600128}, external={2: 0}
+======================================================================================================================
+Prefix cache hit summary
+======================================================================================================================
+scope                              hbm_hit_rate       hbm(hit/query)       external_hit_rate    external(hit/query)
+----------------------------------------------------------------------------------------------------------------------
+ALL_PODS                           89.99%             15097856/16777216    0.00%                0/1679360
+======================================================================================================================
+2026-12-16 15:07:05,871 - INFO - {'current_time': '2026-12-16 15:07:05', 'input_len': 131072.0, 'output_len': 1.0, 'total_req': 128.0, 'max_cc': '32', 'cc': 28.4197, 'rr': '0', 'repeat_rate': 0.9, 'TTFT avg': 7303.3, 'TTFT P90': 8417.5, 'TPOT avg': 99999, 'TPOT SLO_P90': 99999, 'E2E_time': 32.8941626, 'output_throughput': 3.8913, 'single_output_throughput': 3.8913, 'E2E_throughput': 510040.1609, 'single_E2E_throughput': 510040.1609, 'qps': 3.8913, 'qpm': 233.478, 'input_token_throughput': 510036.2696, 'prefill_token_throughput': 9999, 'E2EL avg': 7303.4, 'E2EL P90': 8417.6}
+2026-12-16 15:07:05,871 - INFO - aisbench.log copied to: /home/z00949185/hy4-flash/scripts/P4D4/runs/newpaser4096-six-1797432884716-case2-c32/outputs/20261216_150605
+2026-12-16 15:07:05,871 - INFO - aisbench.log saved at current directory: /home/z00949185/hy4-flash/scripts/P4D4/runs/newpaser4096-six-1797432884716-case2-c32/client/tools
+2026-12-16 15:07:05,874 - INFO - 文件已存在，读取现有数据
+2026-12-16 15:07:05,876 - INFO - 成功追加新行
