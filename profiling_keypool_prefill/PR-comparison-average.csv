@@ -1,0 +1,5 @@
+﻿接入前（DP0，平均设备耗时 μs）,接入后（DP0，平均设备耗时 μs）
+#25528 | q/input=4096，48次 | aclnnMatmul_MatMulV3Common_MatMulV3 (K) 9.629; aclnnMatmul_MatMulV3Common_MatMulV3 (Gate) 9.201; aclnnAdd_AddAiCore_Add 5.765; aclnnSoftmax_SoftmaxAiCore_SoftmaxV2 6.851; _index_pool_weighted_stats 5.407; aclnnRsqrt_RsqrtAiCore_Rsqrt 2.520; 合计 39.373,#25528 | q/input=4096，48次 | aclnnArange_ArangeAiCore_Range 2.237; aclnnInplaceZero_ZerosLikeAiCore_ZerosLike 2.230; KeyPool 61.881; _index_pool_mean_square 6.764; aclnnRsqrt_RsqrtAiCore_Rsqrt 2.499; 合计 75.611（耗时+92.04%）
+#78 Metadata | QuantLightningIndexerMetadata：采集窗口无调用记录,#78 Metadata | FiPoolKeyIndexerMetadata 2.498（7次，无足够对比数据）
+#78 单算子全形状 | QuantLightningIndexerV2 1050.915（96次）,#78 单算子全形状 | FiPoolKeyIndexer 2121.132（84次，耗时+101.84%，形状分布不同）
+#78 完整路径 | q_len=4096、K约33.2K，12次 | QuantLightningIndexerV2 1674.319; _mask_group_ids 8.210; aclnnSort_SortAiCoreForDavid_Sort 45.224; _expand_group_rows 47.747; 合计1775.499,#78 完整路径 | q_len=4096、K约33.2K，12次 | FiPoolKeyIndexer 3616.831（耗时+103.71%）
