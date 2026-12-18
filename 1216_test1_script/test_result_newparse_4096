@@ -76,9 +76,44 @@ exec python3 "$HY4_P4D4_RUNTIME/bin/vllm" serve /xxxx/hy4flash-w4a8-ceilx-engram
   --profiler-config '{"profiler": "torch", "torch_profiler_dir": "/xxxx/decode", "torch_profiler_with_stack": false}' \
   --cudagraph-metrics
 
+测试case:非稳态设置 DEFAULT_PERFORMANCE_TEST = 'default_perf'<data_num=concurrency*4> ;; 稳态测试（config.py设置  DEFAULT_PERFORMANCE_TEST = "stable_stage"） <data_num=concurrency*10>
+纯P: 
+130k/1 单前缀 96%prefixache 32并发 保证服务端最终收到的 token 数为130k prefixcache命中96 稳态测试（config.py设置  DEFAULT_PERFORMANCE_TEST = "stable_stage"） 
+python3 aisbench_test.py  --input_len 133120 --output_len 1 --data_num 320 --request_rate 0  --concurrency 32 --seed 1024  --dataset_type prefix_cache --repeat_rate 0.96 --prefix_test --dp 8
 
+128k/1 单前缀 90%prefixache  32并发 保证服务端最终收到的 token 数为128k prefixcache命中90 稳态测试（config.py设置  DEFAULT_PERFORMANCE_TEST = "stable_stage"） 
+python3 aisbench_test.py  --input_len 131072 --output_len 1 --data_num 320 --request_rate 0  --concurrency 32 --seed 1024  --dataset_type prefix_cache --repeat_rate 0.9 --prefix_test --dp 8
 
+16k/1 0% prefixache  32并发 保证服务端最终收到的 token 数为128k prefixcache命中0 稳态测试（config.py设置  DEFAULT_PERFORMANCE_TEST = "stable_stage"） 
+python3 aisbench_test.py  --input_len 16384 --output_len 1 --data_num 320 --request_rate 0  --concurrency 32 --seed 1024  --dataset_type prefix_cache --repeat_rate 0 --prefix_test --dp 8
+______________________________________________________
+卡TTFT策略<TTFT要求y秒内 并发配置res1（16k/1：y=4,res1=64;128k/1：y=10,res1=16）>：
+策略1：TTFT要求y秒内 改变并发使其获得最大吞吐
+策略2：step1：先配置--request_rate 0、concurrency在res1附近（可调整） 获取QPS最好的结果作为基准QPS
+      step2：将step1获取的QPS保留1位小数，向下取整得到值x，配置--request_rate x ,concurrency不变，测试
+      测试完成之后 如果此时TTFT已满足要求 4s，测试结束，记录数据即可
+      若此时TTFT不满足要求，继续往下降请求频率，反复测试直到TTFT达标即可。这里可以二分着调试，如request_rate=x--> request_rate=x/2(仍不满足，继续降请求频率) -->x/4； x --> x/2(满足，可以往上加请求频率) -->(x+x/2)/2， 直到达成TTFT约束的80%
+相关case：
+16k/1 0% prefixache 保证输入为16k prefixcache命中0；非稳态DEFAULT_PERFORMANCE_TEST = 'default_perf'<data_num=concurrency*4>
+128k/1 单前缀 90%prefixache 保证输入为128k prefixcache命中90；非稳态DEFAULT_PERFORMANCE_TEST = 'default_perf'<data_num=concurrency*4>
+_____________________________________________________________
+纯D:
+128k/1024  100%prefixache  32并发 保证输入为128k prefixcache命中100 稳态测试（config.py设置  DEFAULT_PERFORMANCE_TEST = "stable_stage"） 
+python3 aisbench_test.py  --input_len 131072 --output_len 1024 --data_num 320 --request_rate 0  --concurrency 32 --seed 1024  --dataset_type prefix_cache --repeat_rate 1 --prefix_test --dp 8
 
+16k/1024 100% prefixache  32并发 保证输入为16k prefixcache命中100 稳态测试（config.py设置  DEFAULT_PERFORMANCE_TEST = "stable_stage"） 
+python3 aisbench_test.py  --input_len 16384 --output_len 1024 --data_num 320 --request_rate 0  --concurrency 32 --seed 1024  --dataset_type prefix_cache --repeat_rate 1 --prefix_test --dp 8
+
+策略： --request_rate 0 通过调整并发配置控制TPOT在20ms内 吞吐最大
+——————————————————————————————————————————————————————————————
+完整PD：
+128k/1024 单前缀 90%prefixache  32并发 保证输入为128k prefixcache命中90 稳态测试（config.py设置  DEFAULT_PERFORMANCE_TEST = "stable_stage"） 
+python3 aisbench_test.py  --input_len 131072 --output_len 1024 --data_num 320 --request_rate 0  --concurrency 32 --seed 1024  --dataset_type prefix_cache --repeat_rate 0.9 --prefix_test --dp 8
+
+16k/1024 0% prefixache  32并发 保证输入为16k prefixcache命中0 稳态测试（config.py设置  DEFAULT_PERFORMANCE_TEST = "stable_stage"） 
+python3 aisbench_test.py  --input_len 16384 --output_len 1024 --data_num 320 --request_rate 0  --concurrency 32 --seed 1024  --dataset_type prefix_cache --repeat_rate 0 --prefix_test --dp 8
+
+——————————————————————————————————————————————————————————————————
 2026-12-16 15:03:32,129] [ais_bench] [[32mINFO[0m] Performance Results of task [vllm-api-stream-chat/gsm8k]: 
 ╒══════════════════════════╤═════════╤═══════════════════╤═══════════════════╤════════════════════╤═══════════════════╤═══════════════════╤═══════════════════╤════════════════════╤═════╕
 │ Performance Parameters   │ Stage   │ Average           │ Min               │ Max                │ Median            │ P75               │ P90               │ P99                │  N  │
