@@ -105,7 +105,8 @@ Decode 的后续方向是索引转换、padding mask、`_gather_paged_field`、`
 - #78 PKI 对相同 FP8 QLI 输入的上述 10 组 shape，候选集合召回均为 100%，因果范围、有效 token 数以及当前组保留通过核对。生产路径取消 16-token 分块、512 行宽分派限制后，原 BF16/FP32 fallback 也切换为 FP8 PKI。随机长 KV 的 11/15 行尾块，对原 FP32 评分的平均候选召回分别为 95.86%/95.56%，存在已观测的语义差异。
 - 如需保持原高精度 fallback 语义并消除碎片算子，评估 PKI 新增 BF16/FP32 评分内核或精确候选重排路径；仅对近似 TopK 候选重打分需证明遗漏边界，否则只能得到近似结果。当前 #78 的公开绑定仅支持 FP8 Q/K。
 - 建议对照 KeyPool、PKI 及分派策略分别开启，固定同一模型/代码/服务及请求 seed，覆盖短、长上下文和非 16 对齐尾块，比较逐层候选集合、logprob、greedy token、GPQA 最终答案。
-- GPQA 第一轮 198/198 请求成功，原始 AISBench 174/198（87.88%），按同一提取器读取最终 `content` 为 180/198（90.91%）。历史最终答案 178/179/182 分，本轮处于该区间。历史使用 seed=1024，本轮配置未指定 seed；后续两轮仍在运行，本节只记录首轮审计和待验证风险。该任务的 198 题中只有一题输入超过 2048 tokens，长 KV 精度不能单靠 GPQA 覆盖。
+- 36 的 8 卡 4P4D 全量 GPQA Diamond 三轮均完成，594/594 请求成功，无输出长度截断。P 为 4–7 卡 W4A4，D 为 0–3 卡 W4A8，C16，temperature=0.9，max_out_len=131072。三轮原始 AISBench 判分为 174/180/179（87.88%/90.91%/90.40%），按同一选项提取函数对最终 `content` 评分为 180/181/178（90.91%/91.41%/89.90%），共 539/594（90.74%）。历史三轮最终答案 178/179/182（同为 539/594），目前未观察到整体精度下降。历史使用 seed=1024，本轮配置未指定 seed，因此仍需固定 seed 的算子消融来归因。唯一输入超过 2048 tokens 的题 ID 127 三轮最终内容均正确。KeyPool 会聚合 batch 内完整池，即使单题输入较短也可能触发，pooled key 随后传入 Decode 缓存；这一路径及长 KV 尾块精度仍需单独验证。
+- 原始控制与汇总日志目录为 `/home/z00949185/hy4-flash/scripts/P4D4-lauch-coor_newpaser/runs/keypool-fi110-p4d4-gpqa-20261219/`（`gpqa.log`、`gpqa-summary.json`）。各轮原始结果与输出位于 `/home/z00949185/hy4-flash/scripts/P4D4/runs/gpqa-fi110-p4d4-20261219-r{1,2,3}/` 的 `aisbench-native.log` 与 `outputs/*/results/*/GPQA_diamond.json`、`outputs/*/predictions/*/GPQA_diamond.jsonl`。
 
 ## 6. 复核路径
 
