@@ -98,11 +98,11 @@ ______________________________________________________
 128k/1 单前缀 90%prefixache 保证输入为128k prefixcache命中90；非稳态DEFAULT_PERFORMANCE_TEST = 'default_perf'<data_num=concurrency*4>
 _____________________________________________________________
 纯D:
-128k/1024  100%prefixache  32并发 保证输入为128k prefixcache命中100 稳态测试（config.py设置  DEFAULT_PERFORMANCE_TEST = "stable_stage"） 
-python3 aisbench_test.py  --input_len 131072 --output_len 1024 --data_num 320 --request_rate 0  --concurrency 32 --seed 1024  --dataset_type prefix_cache --repeat_rate 1 --prefix_test --dp 8
+128k/1024  100%prefix cache  64并发 保证服务端最终收到的 token 数为128k prefixcache命中100 稳态测试（config.py设置  DEFAULT_PERFORMANCE_TEST = "stable_stage"） 
+python3 aisbench_test.py  --input_len 131072 --output_len 1024 --data_num 640 --request_rate 0  --concurrency 64 --seed 1024  --dataset_type prefix_cache --repeat_rate 1 --prefix_test --dp 8
 
-16k/1024 100% prefixache  32并发 保证输入为16k prefixcache命中100 稳态测试（config.py设置  DEFAULT_PERFORMANCE_TEST = "stable_stage"） 
-python3 aisbench_test.py  --input_len 16384 --output_len 1024 --data_num 320 --request_rate 0  --concurrency 32 --seed 1024  --dataset_type prefix_cache --repeat_rate 1 --prefix_test --dp 8
+16k/1024 100% prefixache 64并发 服务端最终收到的 token 数为16k prefixcache命中100 稳态测试（config.py设置  DEFAULT_PERFORMANCE_TEST = "stable_stage"） 
+python3 aisbench_test.py  --input_len 16384 --output_len 1024 --data_num 640 --request_rate 0  --concurrency 64 --seed 1024  --dataset_type prefix_cache --repeat_rate 1 --prefix_test --dp 8
 
 策略： --request_rate 0 通过调整并发配置控制TPOT在20ms内 吞吐最大
 ——————————————————————————————————————————————————————————————
