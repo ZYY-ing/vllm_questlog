@@ -3,6 +3,7 @@ prefill
 #!/usr/bin/env bash
 set -eo pipefail
 : "${HY4_P4D4_RUNTIME:?Run this template through start_pd.sh}"
+export VLLM_USE_FASTOKENS=1
 export ASCEND_RT_VISIBLE_DEVICES=0,1,2,3
 export HCCL_IF_BASE_PORT=$((48600 + $4 * 100))
 exec python3 "$HY4_P4D4_RUNTIME/bin/vllm" serve /xxxx/hy4flash-w4a4-prefill-ceilx-engram-rtg16 \
@@ -20,7 +21,7 @@ exec python3 "$HY4_P4D4_RUNTIME/bin/vllm" serve /xxxx/hy4flash-w4a4-prefill-ceil
   --quantization ascend \
   --engram-config '{"cpu_offload":true,"dp_shared_memory":true}' \
   --max-num-seqs 128 \
-  --max-model-len 262144 \
+  --max-model-len 1048576 \
   --max-num-batched-tokens 4096 \
   --enable-expert-parallel \
   --trust-remote-code \
@@ -59,7 +60,7 @@ exec python3 "$HY4_P4D4_RUNTIME/bin/vllm" serve /xxxx/hy4flash-w4a8-ceilx-engram
   --enable-hybrid-kv-cache-manager \
   --engram-config '{"cpu_offload":true,"dp_shared_memory":true}' \
   --max-num-seqs 128 \
-  --max-model-len 262144 \
+  --max-model-len 1048576 \
   --max-num-batched-tokens 4096 \
   --enable-expert-parallel \
   --trust-remote-code \
@@ -78,14 +79,14 @@ exec python3 "$HY4_P4D4_RUNTIME/bin/vllm" serve /xxxx/hy4flash-w4a8-ceilx-engram
 
 测试case:非稳态设置 DEFAULT_PERFORMANCE_TEST = 'default_perf'<data_num=concurrency*4> ;; 稳态测试（config.py设置  DEFAULT_PERFORMANCE_TEST = "stable_stage"） <data_num=concurrency*10>
 纯P: 
-130k/1 单前缀 96%prefixache 32并发 保证服务端最终收到的 token 数为130k prefixcache命中96 稳态测试（config.py设置  DEFAULT_PERFORMANCE_TEST = "stable_stage"） 
-python3 aisbench_test.py  --input_len 133120 --output_len 1 --data_num 320 --request_rate 0  --concurrency 32 --seed 1024  --dataset_type prefix_cache --repeat_rate 0.96 --prefix_test --dp 8
+130k/1 单前缀 96%prefixache 32并发 保证服务端最终收到的 token 数为130k prefixcache命中96 稳态测试（config.py设置  DEFAULT_PERFORMANCE_TEST = "stable_stage"） <data_num=concurrency*10>
+python3 aisbench_test.py  --input_len 133120 --output_len 1 --data_num $concurrency*10 --request_rate 0  --concurrency $concurrency --seed 1024  --dataset_type prefix_cache --repeat_rate 0.96 --prefix_test --dp 8
 
-128k/1 单前缀 90%prefixache  32并发 保证服务端最终收到的 token 数为128k prefixcache命中90 稳态测试（config.py设置  DEFAULT_PERFORMANCE_TEST = "stable_stage"） 
-python3 aisbench_test.py  --input_len 131072 --output_len 1 --data_num 320 --request_rate 0  --concurrency 32 --seed 1024  --dataset_type prefix_cache --repeat_rate 0.9 --prefix_test --dp 8
+128k/1 单前缀 90%prefixache  32并发 保证服务端最终收到的 token 数为128k prefixcache命中90 稳态测试（config.py设置  DEFAULT_PERFORMANCE_TEST = "stable_stage"） <data_num=concurrency*10>
+python3 aisbench_test.py  --input_len 131072 --output_len 1 --data_num $concurrency*10 --request_rate 0  --concurrency $concurrency --seed 1024  --dataset_type prefix_cache --repeat_rate 0.9 --prefix_test --dp 8
 
-16k/1 0% prefixache  32并发 保证服务端最终收到的 token 数为128k prefixcache命中0 稳态测试（config.py设置  DEFAULT_PERFORMANCE_TEST = "stable_stage"） 
-python3 aisbench_test.py  --input_len 16384 --output_len 1 --data_num 320 --request_rate 0  --concurrency 32 --seed 1024  --dataset_type prefix_cache --repeat_rate 0 --prefix_test --dp 8
+16k/1 0% prefixache  32并发 保证服务端最终收到的 token 数为128k prefixcache命中0 稳态测试（config.py设置  DEFAULT_PERFORMANCE_TEST = "stable_stage"） <data_num=concurrency*10>
+python3 aisbench_test.py  --input_len 16384 --output_len 1 --data_num $concurrency*10 --request_rate 0  --concurrency $concurrency --seed 1024  --dataset_type prefix_cache --repeat_rate 0 --prefix_test --dp 8
 ______________________________________________________
 卡TTFT策略<TTFT要求y秒内 并发配置res1（16k/1：y=4,res1=64;128k/1：y=10,res1=16）>：
 策略1：TTFT要求y秒内 改变并发使其获得最大吞吐
@@ -98,11 +99,11 @@ ______________________________________________________
 128k/1 单前缀 90%prefixache 保证输入为128k prefixcache命中90；非稳态DEFAULT_PERFORMANCE_TEST = 'default_perf'<data_num=concurrency*4>
 _____________________________________________________________
 纯D:
-128k/1024  100%prefix cache  64并发 保证服务端最终收到的 token 数为128k prefixcache命中100 稳态测试（config.py设置  DEFAULT_PERFORMANCE_TEST = "stable_stage"） 
-python3 aisbench_test.py  --input_len 131072 --output_len 1024 --data_num 640 --request_rate 0  --concurrency 64 --seed 1024  --dataset_type prefix_cache --repeat_rate 1 --prefix_test --dp 8
+128k/1024  100%prefix cache  64并发 保证服务端最终收到的 token 数为128k prefixcache命中100 稳态测试（config.py设置  DEFAULT_PERFORMANCE_TEST = "stable_stage"） <data_num=concurrency*10>
+python3 aisbench_test.py  --input_len 131072 --output_len 1024 --data_num $concurrency*10 --request_rate 0  --concurrency $concurrency --seed 1024  --dataset_type prefix_cache --repeat_rate 1 --prefix_test --dp 8
 
-16k/1024 100% prefixache 64并发 服务端最终收到的 token 数为16k prefixcache命中100 稳态测试（config.py设置  DEFAULT_PERFORMANCE_TEST = "stable_stage"） 
-python3 aisbench_test.py  --input_len 16384 --output_len 1024 --data_num 640 --request_rate 0  --concurrency 64 --seed 1024  --dataset_type prefix_cache --repeat_rate 1 --prefix_test --dp 8
+16k/1024 100% prefixache 64并发 服务端最终收到的 token 数为16k prefixcache命中100 稳态测试（config.py设置  DEFAULT_PERFORMANCE_TEST = "stable_stage"） <data_num=concurrency*10>
+python3 aisbench_test.py  --input_len 16384 --output_len 1024 --data_num $concurrency*10 --request_rate 0  --concurrency $concurrency --seed 1024  --dataset_type prefix_cache --repeat_rate 1 --prefix_test --dp 8
 
 策略： --request_rate 0 通过调整并发配置控制TPOT在20ms内 吞吐最大
 ——————————————————————————————————————————————————————————————
