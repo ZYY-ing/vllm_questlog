@@ -85,7 +85,7 @@ python3 aisbench_test.py  --input_len 133120 --output_len 1 --data_num $concurre
 128k/1 单前缀 90%prefixache  32并发 保证服务端最终收到的 token 数为128k prefixcache命中90 稳态测试（config.py设置  DEFAULT_PERFORMANCE_TEST = "stable_stage"） <data_num=concurrency*10>
 python3 aisbench_test.py  --input_len 131072 --output_len 1 --data_num $concurrency*10 --request_rate 0  --concurrency $concurrency --seed 1024  --dataset_type prefix_cache --repeat_rate 0.9 --prefix_test --dp 8
 
-16k/1 0% prefixache  32并发 保证服务端最终收到的 token 数为128k prefixcache命中0 稳态测试（config.py设置  DEFAULT_PERFORMANCE_TEST = "stable_stage"） <data_num=concurrency*10>
+16k/1 0% prefixache  32并发 保证服务端最终收到的 token 数为16k prefixcache命中0 稳态测试（config.py设置  DEFAULT_PERFORMANCE_TEST = "stable_stage"） <data_num=concurrency*10>
 python3 aisbench_test.py  --input_len 16384 --output_len 1 --data_num $concurrency*10 --request_rate 0  --concurrency $concurrency --seed 1024  --dataset_type prefix_cache --repeat_rate 0 --prefix_test --dp 8
 ______________________________________________________
 卡TTFT策略<TTFT要求y秒内 并发配置res1（16k/1：y=4,res1=64;128k/1：y=10,res1=16）>：
