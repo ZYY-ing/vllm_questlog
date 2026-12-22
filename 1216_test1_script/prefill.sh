@@ -1,21 +1,28 @@
 #!/usr/bin/env bash
 set -eo pipefail
 : "${HY4_P4D4_RUNTIME:?Run this template through start_pd.sh}"
+export VLLM_USE_FASTOKENS=1
 export ASCEND_RT_VISIBLE_DEVICES=0,1,2,3
+export PYTORCH_NPU_ALLOC_CONF=expandable_segments:True
+export VLLM_HOST_IP=172.27.5.136
 export HCCL_IF_BASE_PORT=$((48600 + $4 * 100))
 exec python3 "$HY4_P4D4_RUNTIME/bin/vllm" serve /mnt/share/z0949185-donotdelete/hy4flash-w4a4-prefill-ceilx-engram-rtg16 \
-  --host 127.0.0.1 --port "$2" \
+  --host 172.27.5.136 --port "$2" \
   --tensor-parallel-size "$7" --prefill-context-parallel-size "$8" --pipeline-parallel-size "$9" \
   --data-parallel-size "$3" --data-parallel-size-local 1 \
   --data-parallel-external-lb --data-parallel-rank "$4" \
   --data-parallel-address "$5" --api-server-count 1 --device-ids "$1" \
   --data-parallel-rpc-port "$6" \
   --served-model-name hy4-flash \
+  --tool-call-parser hy_v4 \
+  --reasoning-parser hy_v4 \
+  --enable-auto-tool-choice \
+  --enable-hybrid-kv-cache-manager \
   --quantization ascend \
   --engram-config '{"cpu_offload":true,"dp_shared_memory":true}' \
   --max-num-seqs 128 \
-  --max-model-len 262144 \
-  --max-num-batched-tokens 8192 \
+  --max-model-len 1048576 \
+  --max-num-batched-tokens 4096 \
   --enable-expert-parallel \
   --trust-remote-code \
   --limit-mm-per-prompt '{"image":0,"video":0}' \
