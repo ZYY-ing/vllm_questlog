@@ -119,10 +119,10 @@ python3 aisbench_test.py  --input_len 16384 --output_len 1024 --data_num 320 --r
 
 --纯Prefill 场景
 1、平均输入序列长度130K 输出1, prefix cache命中率 96%，32并发  保证服务端最终收到的 token 数为130k prefixcache命中96% 稳态测试（config.py设置  DEFAULT_PERFORMANCE_TEST = "stable_stage"） <data_num=concurrency*10>
-参考命令：python3 aisbench_test.py  --input_len 130*1024 --output_len 1 --data_num $concurrency*10 --request_rate 0  --concurrency $concurrency --seed 1024  --dataset_type prefix_cache --repeat_rate 0.96 --prefix_test --dp 8
+参考命令：python3 aisbench_test.py  --input_len 130*1024 --output_len 1 --data_num $concurrency*10 --request_rate 0  --concurrency $concurrency --seed 1024  --dataset_type prefix_cache --repeat_rate 0.96 --prefix_test --dp 4
 性能期望达到：平均TTFT<3s，平均单卡输入吞吐TPM>2400w，平均单卡qps > 3
 2、平均输入序列长度 300K 输出1, prefix cache命中率 95.36%, 32并发 保证服务端最终收到的 token 数为300k prefixcache命中95.36% 稳态测试（config.py设置  DEFAULT_PERFORMANCE_TEST = "stable_stage"） <data_num=concurrency*10>
-参考命令：python3 aisbench_test.py  --input_len 300*1024 --output_len 1 --data_num $concurrency*10 --request_rate 0  --concurrency $concurrency --seed 1024  --dataset_type prefix_cache --repeat_rate 0.9536 --prefix_test --dp 8
+参考命令：python3 aisbench_test.py  --input_len 300*1024 --output_len 1 --data_num $concurrency*10 --request_rate 0  --concurrency $concurrency --seed 1024  --dataset_type prefix_cache --repeat_rate 0.9536 --prefix_test --dp 4
 性能期望达到：平均TTFT<3s,平均单卡输入吞吐TPM>1650w，平均单卡qps > 0.81
 
 --纯Decode场景
