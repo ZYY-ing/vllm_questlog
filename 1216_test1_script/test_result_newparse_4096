@@ -123,9 +123,14 @@ python3 aisbench_test.py  --input_len 16384 --output_len 1024 --data_num 320 --r
 性能期望达到：平均TTFT<3s，平均单卡输入吞吐TPM>2400w，平均单卡qps > 3
 2、平均输入序列长度 300K 输出1, prefix cache命中率 95.36%, 32并发 保证服务端最终收到的 token 数为300k prefixcache命中95.36% 稳态测试（config.py设置  DEFAULT_PERFORMANCE_TEST = "stable_stage"） <data_num=concurrency*10>
 参考命令：python3 aisbench_test.py  --input_len 300*1024 --output_len 1 --data_num $concurrency*10 --request_rate 0  --concurrency $concurrency --seed 1024  --dataset_type prefix_cache --repeat_rate 0.9536 --prefix_test --dp 4
+step1：先配置--request_rate 0  获取QPS最好的结果作为基准QPS
+step2：将step1获取的QPS保留1位小数，向下取整得到值x，配置--request_rate x ,concurrency不变，测试
+      测试完成之后 如果此时TTFT已满足要求 3s，测试结束，记录数据即可
+      若此时TTFT不满足要求，继续往下降请求频率，反复测试直到TTFT达标即可。这里可以二分着调试，如request_rate=x--> request_rate=x/2(仍不满足，继续降请求频率) -->x/4； x --> x/2(满足，可以往上加请求频率) -->(x+x/2)/2， 直到达成TTFT约束的80%
+
 性能期望达到：平均TTFT<3s,平均单卡输入吞吐TPM>1650w，平均单卡qps > 0.81
 
---纯Decode场景 
+--纯Decode场景 rr=0
 1、平均输入序列长度130K，平均输出600，prefix cache命中率 100%   保证服务端最终收到的 token 数为130k prefixcache命中100% 稳态测试（config.py设置  DEFAULT_PERFORMANCE_TEST = "stable_stage"） <data_num=concurrency*10>
 参考命令：python3 aisbench_test.py  --input_len 130*1024 --output_len 600 --data_num $concurrency*10 --request_rate 0  --concurrency $concurrency --seed 1024  --dataset_type prefix_cache --repeat_rate 1 --prefix_test --dp 8
 通过调整并发 达到满足TPOT<=10ms的最大batch，期望达到平均单卡bs >= 12 可以并发由小到大调整直到卡住TPOT边界
