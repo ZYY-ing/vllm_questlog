@@ -1,3 +1,6 @@
+https://github.com/vllm-project/vllm-ascend/actions/runs/51386395347 
+
+
 1.芯片型号
 2.hisi代码分支
 3.DC形态日志：/root/ascend/log,msnpureport -f,msnpureport -t 5产物,msnpureport工具打屏日志,host侧/var/log/messages（ubuntu环境）或者/var/log/syslog（euler环境）
