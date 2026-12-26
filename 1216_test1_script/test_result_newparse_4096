@@ -140,6 +140,14 @@ step2：将step1获取的QPS保留1位小数，向下取整得到值x，配置--
 通过调整并发 性能期望达到：TPOT<=10ms的最大batch，期望达到平均单卡bs>=10 可以并发由小到大调整直到卡住TPOT边界
 通过调整并发 性能期望达到：TPOT<=5ms的最大batch，期望达到平均单卡bs>=2 可以并发由小到大调整直到卡住TPOT边界
 
+--纯Decode场景 rr=0
+1、平均输入序列长度130K，平均输出600，prefix cache命中率 100% 64并发  保证服务端最终收到的 token 数为130k prefixcache命中100% 稳态测试（config.py设置  DEFAULT_PERFORMANCE_TEST = "stable_stage"） <data_num=concurrency*10>
+参考命令：python3 aisbench_test.py  --input_len 130*1024 --output_len 600 --data_num $concurrency*10 --request_rate 0  --concurrency $concurrency --seed 1024  --dataset_type prefix_cache --repeat_rate 1 --prefix_test --dp 8
+
+2、平均输入序列长度300K，平均输出600，prefix cache命中率 100% 64并发 128并发分别测一下  保证服务端最终收到的 token 数为300k prefixcache命中100% 稳态测试（config.py设置  DEFAULT_PERFORMANCE_TEST = "stable_stage"） <data_num=concurrency*10>
+参考命令：python3 aisbench_test.py  --input_len 300*1024 --output_len 600 --data_num $concurrency*10 --request_rate 0  --concurrency $concurrency --seed 1024  --dataset_type prefix_cache --repeat_rate 1 --prefix_test --dp 8
+
+
 
 2026-12-16 15:03:32,129] [ais_bench] [[32mINFO[0m] Performance Results of task [vllm-api-stream-chat/gsm8k]: 
 ╒══════════════════════════╤═════════╤═══════════════════╤═══════════════════╤════════════════════╤═══════════════════╤═══════════════════╤═══════════════════╤════════════════════╤═════╕
