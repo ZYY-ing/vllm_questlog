@@ -67,5 +67,38 @@ Hy4KvQuantSparseFlashAttention	Hy4KvQuantSparseFlashAttention	MIX_AIC	"179757645
 ![Uploading image.png…]()
 
 
+DynamicMxQuant	DynamicMxQuant	static	MIX_AIV	0.00 	7.18 	0.00%	3.55%	IndexerKeyProlog	10.00 
+aclnnMatmul_MatMulV3Common_MatMulV3	MatMulV3	static	AI_CORE	6.85 		0.74%			
+aclnnQuantMatmulWeightNz_QuantBatchMatmulV3_QuantBatchMatmulV3	QuantBatchMatmulV3	static	AI_CORE	0.00 	14.52 	0.00%			
+RmsNorm	RmsNorm	static	AI_VECTOR_CORE	8.85 		0.96%			
+DynamicBlockQuant	DynamicBlockQuant	static	AI_VECTOR_CORE	7.88 		0.86%		quant_mla_prolog+反量化	
+aclnnSigmoid_SigmoidAiCore_Sigmoid	Sigmoid	static	AI_VECTOR_CORE	0.00 	7.09 	0.00%		IndexerKeyProlog	
+_write_c8_rows	_write_c8_rows	N/A	AI_VECTOR_CORE	8.31 		0.90%			
+aclnnTransposeBatchMatMul_SliceAiCore_Slice	Slice	static	AI_VECTOR_CORE	3.82 		0.41%		quant_mla_prolog+反量化	
+aclnnTransposeBatchMatMul_TransposeBatchMatMul_TransposeBatchMatMul	TransposeBatchMatMul	static	AI_CORE	7.24 		0.79%			
+aclnnCat_ConcatD_ConcatD	ConcatD	static	AI_VECTOR_CORE	5.30 		0.58%			
+aclnnMatmul_MatMulV3Common_MatMulV3	MatMulV3	static	AI_CORE	5.91 		0.64%		IndexerQueryProlog	
+aclnnMatmul_MatMulV3Common_MatMulV3	MatMulV3	static	AI_CORE	4.56 		0.50%		IndexerKeyProlog	
+aclnnInplaceCopy_CastAiCore_Cast	Cast	static	AI_VECTOR_CORE	1.48 		0.16%			
+aclnnMuls_MulAiCore_Mul	Mul	static	AI_VECTOR_CORE	2.67 		0.29%			
+aclnnInplaceCopy_SliceAiCore_Slice	Slice	static	AI_VECTOR_CORE	1.81 		0.20%	1.57%	可外提，每step一次	0.00 
+aclnnInplaceCopy_CastAiCore_Cast	Cast	static	AI_VECTOR_CORE	1.62 		0.18%			
+aclnnMul_MulAiCore_Mul	Mul	static	AI_VECTOR_CORE	4.57 		0.50%			
+aclnnGather_GatherElements_GatherElements	GatherElements	static	AI_VECTOR_CORE	6.46 		0.70%			
+aclnnInplaceCopy_SliceAiCore_Slice	Slice	static	AI_VECTOR_CORE	2.88 		0.31%		IndexerQueryProlog	
+aclnnInplaceCopy_CastAiCore_Cast	Cast	static	AI_VECTOR_CORE	2.07 		0.23%			
+aclnnCos_CosAiCore_Cos	Cos	static	AI_VECTOR_CORE	8.54 		0.93%	1.90%	可外提，每step一次	0.00 
+aclnnSin_SinAiCore_Sin	Sin	static	AI_VECTOR_CORE	8.95 		0.97%			
+_pack_rope_inputs	_pack_rope_inputs	N/A	AI_VECTOR_CORE	12.75 		1.38%	5.94%	IndexerQueryProlog	10.00 
+aclnnRotaryPositionEmbeddingV2_RotaryPositionEmbedding_RotaryPositionEmbedding	RotaryPositionEmbedding	static	AI_VECTOR_CORE	4.13 		0.45%			
+aclnnInplaceCopy_SliceAiCore_Slice	Slice	static	AI_VECTOR_CORE	2.57 		0.28%			
+aclnnInplaceCopy_ViewCopyAiCore_ViewCopy	ViewCopy	static	AI_VECTOR_CORE	4.64 		0.50%			
+aclnnInplaceCopy_CastAiCore_Cast	Cast	static	AI_VECTOR_CORE	3.60 		0.39%			
+aclnnInplaceCopy_ViewCopyAiCore_ViewCopy	ViewCopy	static	AI_VECTOR_CORE	3.21 		0.35%			
+_indexpool_encode_fused	_indexpool_encode_fused	N/A	AI_VECTOR_CORE	12.97 		1.41%			
+![Uploading image.png…]()
+
+
+
 
 .36/.37 的跨机 KV 传输走 MooncakeConnectorV2 → MemFabric → DEVICE_URMA。P/D 两端共 28 条引擎初始化记录都确认了这个协议。两端都设了 MF_DEVICE_URMA_ENABLE_UBOE=1，但 D 端有 hccn_tool no valid ipaddr 警告，现有日志还不能确认实际物理链路是 UBoE 还是原生 UB。请求转发走 HTTP，日志里的 tcp:// 是 MemFabric 的协调地址。
