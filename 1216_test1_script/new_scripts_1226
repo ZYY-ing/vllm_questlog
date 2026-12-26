@@ -1,0 +1,155 @@
+prefill：
+
+#!/usr/bin/env bash
+set -euo pipefail
+
+MODEL_PATH="/models/Hy4.1-Flash"
+export VLLM_HOST_IP="${PREFILL_HOST_IP}"
+export ASCEND_RT_VISIBLE_DEVICES=0,1,2,3
+export HCCL_IF_BASE_PORT=$((48600 + 100 * $4))
+source ./env.sh
+
+exec vllm serve "$MODEL_PATH" \
+    --host "$VLLM_HOST_IP" \
+    --port "$2" \
+    --tensor-parallel-size "$7" \
+    --prefill-context-parallel-size "$8" \
+    --pipeline-parallel-size "$9" \
+    --data-parallel-size "$3" \
+    --data-parallel-size-local 1 \
+    --data-parallel-external-lb \
+    --data-parallel-rank "$4" \
+    --data-parallel-address "$5" \
+    --data-parallel-rpc-port "$6" \
+    --api-server-count 1 \
+    --device-ids "$1" \
+    --served-model-name hy4.1-flash \
+    --tool-call-parser hy_v4 \
+    --reasoning-parser hy_v4 \
+    --enable-auto-tool-choice \
+    --engram-config '{
+        "cpu_offload": true,
+        "dp_shared_memory": true
+    }' \
+    --max-num-seqs 128 \
+    --max-model-len 1048576 \
+    --max-num-batched-tokens 4096 \
+    --enable-expert-parallel \
+    --trust-remote-code \
+    --limit-mm-per-prompt '{"image":1,"video":0}' \
+    --quantization ascend \
+    --dtype bfloat16 \
+    --kv-cache-dtype fp8 \
+    --attention_config.indexer_kv_dtype fp8 \
+    --gpu-memory-utilization 0.85 \
+    --enable-prefix-caching \
+    --no-disable-hybrid-kv-cache-manager \
+    --enforce-eager \
+    --compilation-config '{"mode":0,"cudagraph_mode":"NONE"}' \
+    --seed 1024 \
+    --kv-transfer-config '{
+        "kv_connector": "MooncakeConnectorV2",
+        "kv_role": "kv_producer",
+        "kv_port": 32000,
+        "kv_buffer_device": "npu",
+        "engine_id": "hy41-prefill",
+        "kv_connector_extra_config": {
+            "prefill": {"tp_size": 1, "dp_size": 4, "pp_size": 1, "pcp_size": 1, "dcp_size": 1},
+            "decode": {"tp_size": 1, "dp_size": 8, "pcp_size": 1, "dcp_size": 1},
+            "transfer_backend": "memfabric",
+            "memfabric_transfer_protocol": "device_urma"
+        }
+    }' \
+    --additional-config '{
+        "enable_mlapo": false,
+        "enable_fused_mc2": 0,
+        "multistream_overlap_shared_expert": true,
+        "enable_flashcomm1": false,
+        "ascend_compilation_config": {"enable_npugraph_ex": false},
+        "enable_shared_expert_dp": true
+    }'
+
+decode：
+
+#!/usr/bin/env bash
+set -euo pipefail
+
+MODEL_PATH="/models/Hy4.1-Flash"
+export VLLM_HOST_IP="${DECODE_HOST_IP}"
+export ASCEND_RT_VISIBLE_DEVICES=0,1,2,3,4,5,6,7
+export HCCL_IF_BASE_PORT=$((47600 + 100 * $4))
+source ./env.sh
+
+exec vllm serve "$MODEL_PATH" \
+    --host "$VLLM_HOST_IP" \
+    --port "$2" \
+    --tensor-parallel-size "$7" \
+    --prefill-context-parallel-size "$8" \
+    --pipeline-parallel-size "$9" \
+    --data-parallel-size "$3" \
+    --data-parallel-size-local 1 \
+    --data-parallel-external-lb \
+    --data-parallel-rank "$4" \
+    --data-parallel-address "$5" \
+    --data-parallel-rpc-port "$6" \
+    --api-server-count 1 \
+    --device-ids "$1" \
+    --served-model-name hy4.1-flash \
+    --tool-call-parser hy_v4 \
+    --reasoning-parser hy_v4 \
+    --enable-auto-tool-choice \
+    --engram-config '{
+        "cpu_offload": true,
+        "dp_shared_memory": true
+    }' \
+    --max-num-seqs 128 \
+    --max-model-len 1048576 \
+    --max-num-batched-tokens 4096 \
+    --enable-expert-parallel \
+    --trust-remote-code \
+    --limit-mm-per-prompt '{"image":1,"video":0}' \
+    --quantization ascend \
+    --dtype bfloat16 \
+    --kv-cache-dtype fp8 \
+    --attention_config.indexer_kv_dtype fp8 \
+    --gpu-memory-utilization 0.85 \
+    --enable-prefix-caching \
+    --no-disable-hybrid-kv-cache-manager \
+    --seed 1024 \
+    --cudagraph-metrics \
+    --compilation-config '{
+        "mode": 0,
+        "cudagraph_mode": "FULL_DECODE_ONLY",
+        "decode_cudagraph_capture_request_sizes": [1,2,3,4,5,6,7,8,10,12,14,16,20,24,28,32,40,48,56,64,80,96,112,128],
+        "max_decode_cudagraph_capture_tokens": 768
+    }' \
+    --speculative-config '{
+        "method": "dfly",
+        "num_speculative_tokens": 5
+    }' \
+    --kv-transfer-config '{
+        "kv_connector": "MooncakeConnectorV2",
+        "kv_role": "kv_consumer",
+        "kv_port": 32100,
+        "kv_buffer_device": "npu",
+        "engine_id": "hy41-decode",
+        "kv_connector_extra_config": {
+            "prefill": {"tp_size": 1, "dp_size": 4, "pp_size": 1, "pcp_size": 1, "dcp_size": 1},
+            "decode": {"tp_size": 1, "dp_size": 8, "pcp_size": 1, "dcp_size": 1},
+            "transfer_backend": "memfabric",
+            "memfabric_transfer_protocol": "device_urma"
+        }
+    }' \
+    --additional-config '{
+        "enable_mlapo": false,
+        "enable_fused_mc2": 0,
+        "enable_flashcomm1": false,
+        "multistream_overlap_shared_expert": true,
+        "ascend_compilation_config": {
+            "enable_npugraph_ex": false
+        },
+        "scheduler_config": {
+            "recompute_scheduler_enable": true
+        }
+    }'
+
